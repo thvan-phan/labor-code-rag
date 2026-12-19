@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.cache/
+.ruff_cache/
+.pytest_cache/
+
+# Local vector indexes stay on the machine that built them.
+qdrant_db/
+storage/
+data/index/
