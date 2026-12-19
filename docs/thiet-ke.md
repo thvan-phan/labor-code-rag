@@ -9,13 +9,13 @@ Spec đã chốt cho đồ án CV. Tài liệu này khóa phạm vi, kiến trú
 Corpus là **Bộ luật Lao động 2019 (45/2019/QH14)**: 17 chương, 220 điều.
 
 - Lấy một bản hợp nhất đang hiệu lực từ nguồn chính thức: [vbpl.vn](https://vbpl.vn) hoặc [vanban.chinhphu.vn](https://vanban.chinhphu.vn).
-- Ghi số hiệu và ngày tải trong README khi có repo.
+- Ghi số hiệu và ngày tải trong README.
 - Kết quả là benchmark trên bản đã ghim, không phải tư vấn pháp lý.
 
 Đơn vị truy xuất là **khoản**.
 
 - Khoản dưới khoảng 40 từ thì gộp vào điều.
-- Điều không tách được khoản thì cả điều là một chunk.
+- Điều không tách được khoản thì cả điều là một chunk. (chunk : đoạn luật gốc - khoản)
 - Corpus kỳ vọng dưới 2.000 đoạn. Tìm chính xác, không dùng vector database chạy server.
 
 Bộ câu hỏi tự viết, khóa trước khi chỉnh hệ thống:
