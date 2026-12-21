@@ -1,0 +1,22 @@
+{
+  "id": "d25",
+  "question": "Thuế thu nhập cá nhân trên lương thử việc là bao nhiêu phần trăm?",
+  "answerable": false,
+  "split": "dev",
+  "model": "openai/gpt-oss-120b",
+  "gold_ids": [],
+  "answer": "Không đủ căn cứ để xác định mức thuế thu nhập cá nhân trên lương thử việc.",
+  "citations": [],
+  "abstain": true,
+  "retrieved": [
+    "Đ26",
+    "Đ102.K3",
+    "Đ24.K3",
+    "Đ25.K2",
+    "Đ24.K2"
+  ],
+  "citations_outside_retrieved": [],
+  "generation_latency_seconds": 1.792,
+  "prompt_tokens": 649,
+  "completion_tokens": 224
+}

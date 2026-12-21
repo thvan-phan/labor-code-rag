@@ -1,0 +1,704 @@
+{
+  "split": "dev",
+  "model": "openai/gpt-oss-120b",
+  "n_questions": 30,
+  "details": [
+    {
+      "id": "d01",
+      "question": "Hợp đồng lao động xác định thời hạn thì tối đa được bao nhiêu tháng?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ20.K1"
+      ],
+      "answer": "Hợp đồng lao động xác định thời hạn tối đa không quá 36 tháng.",
+      "citations": [
+        "Đ20.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ20.K1",
+        "Đ36.K1",
+        "Đ35.K1",
+        "Đ36.K2",
+        "Đ20.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 2.036,
+      "prompt_tokens": 1605,
+      "completion_tokens": 142
+    },
+    {
+      "id": "d02",
+      "question": "Hợp đồng lao động dưới 1 tháng thì có được thử việc không?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ24.K3"
+      ],
+      "answer": "Không, hợp đồng lao động có thời hạn dưới 01 tháng không được áp dụng thử việc.",
+      "citations": [
+        "Đ24.K3"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ24.K3",
+        "Đ27.K1",
+        "Đ14.K2",
+        "Đ24.K1",
+        "Đ25.K4"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 2.856,
+      "prompt_tokens": 706,
+      "completion_tokens": 249
+    },
+    {
+      "id": "d03",
+      "question": "Công việc quản lý doanh nghiệp thì thời gian thử việc tối đa bao nhiêu ngày?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ25.K1"
+      ],
+      "answer": "180 ngày",
+      "citations": [
+        "Đ25.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ25.K1",
+        "Đ25.K3",
+        "Đ25.K2",
+        "Đ25.K4",
+        "Đ24.K3"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.236,
+      "prompt_tokens": 746,
+      "completion_tokens": 175
+    },
+    {
+      "id": "d04",
+      "question": "Làm việc cần trình độ từ cao đẳng trở lên thì thử việc tối đa bao lâu?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ25.K2"
+      ],
+      "answer": "Thử việc tối đa 60 ngày cho công việc cần trình độ từ cao đẳng trở lên.",
+      "citations": [
+        "Đ25.K2"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ25.K2",
+        "Đ25.K3",
+        "Đ25.K4",
+        "Đ25.K1",
+        "Đ24.K3"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.312,
+      "prompt_tokens": 748,
+      "completion_tokens": 162
+    },
+    {
+      "id": "d05",
+      "question": "Công nhân kỹ thuật thì thời gian thử việc tối đa là bao nhiêu ngày?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ25.K3"
+      ],
+      "answer": "Thời gian thử việc tối đa cho công nhân kỹ thuật là không quá 30 ngày.",
+      "citations": [
+        "Đ25.K3"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ25.K3",
+        "Đ25.K2",
+        "Đ25.K4",
+        "Đ25.K1",
+        "Đ24.K3"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.005,
+      "prompt_tokens": 745,
+      "completion_tokens": 206
+    },
+    {
+      "id": "d06",
+      "question": "Công việc khác không thuộc các nhóm trình độ thì thử việc tối đa mấy ngày làm việc?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ25.K4"
+      ],
+      "answer": "Thời gian thử việc tối đa là 06 ngày làm việc cho công việc khác không thuộc các nhóm trình độ.",
+      "citations": [
+        "Đ25.K4"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ25.K4",
+        "Đ25.K3",
+        "Đ25.K2",
+        "Đ25.K1",
+        "Đ29.K4"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.806,
+      "prompt_tokens": 799,
+      "completion_tokens": 193
+    },
+    {
+      "id": "d07",
+      "question": "Lương thử việc thấp nhất phải bằng bao nhiêu phần trăm lương của công việc đó?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ26"
+      ],
+      "answer": "Lương thử việc ít nhất phải bằng 85% mức lương của công việc đó.",
+      "citations": [
+        "Đ26"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ26",
+        "Đ29.K3",
+        "Đ90.K2",
+        "Đ91.K1",
+        "Đ25.K3"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.028,
+      "prompt_tokens": 719,
+      "completion_tokens": 184
+    },
+    {
+      "id": "d08",
+      "question": "Hợp đồng không xác định thời hạn thì người lao động phải báo trước ít nhất bao nhiêu ngày khi đơn phương chấm dứt?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ35.K1"
+      ],
+      "answer": "Người lao động phải báo trước ít nhất 45 ngày khi đơn phương chấm dứt hợp đồng không xác định thời hạn.",
+      "citations": [
+        "Đ35.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ35.K1",
+        "Đ36.K2",
+        "Đ162.K2",
+        "Đ36.K1",
+        "Đ20.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.191,
+      "prompt_tokens": 1417,
+      "completion_tokens": 210
+    },
+    {
+      "id": "d09",
+      "question": "Làm việc từ đủ 12 tháng thì mỗi năm thôi việc được trợ cấp bao nhiêu tháng lương?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ46.K1"
+      ],
+      "answer": "Mỗi năm làm việc được trợ cấp một nửa tháng tiền lương.",
+      "citations": [
+        "Đ46.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ46.K1",
+        "Đ47.K1",
+        "Đ113.K1",
+        "Đ46.K3",
+        "Đ113.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.233,
+      "prompt_tokens": 829,
+      "completion_tokens": 204
+    },
+    {
+      "id": "d10",
+      "question": "Làm thêm giờ vào ngày thường thì được trả ít nhất bao nhiêu phần trăm lương?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ98.K1"
+      ],
+      "answer": "Ít nhất 150% tiền lương.",
+      "citations": [
+        "Đ98.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ98.K1",
+        "Đ98.K2",
+        "Đ98.K3",
+        "Đ107.K2",
+        "Đ95.K3"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 2.16,
+      "prompt_tokens": 897,
+      "completion_tokens": 200
+    },
+    {
+      "id": "d11",
+      "question": "Làm việc vào ban đêm thì được trả thêm ít nhất bao nhiêu phần trăm?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ98.K2"
+      ],
+      "answer": "Làm việc vào ban đêm được trả thêm ít nhất 30% tiền lương tính theo đơn giá hoặc tiền lương thực trả của ngày làm việc bình thường.",
+      "citations": [
+        "Đ98.K2"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ98.K2",
+        "Đ98.K1",
+        "Đ98.K3",
+        "Đ98.K4",
+        "Đ95.K3"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.835,
+      "prompt_tokens": 765,
+      "completion_tokens": 156
+    },
+    {
+      "id": "d12",
+      "question": "Thời giờ làm việc bình thường tối đa một ngày và một tuần là bao nhiêu?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ105.K1"
+      ],
+      "answer": "Thời giờ làm việc bình thường tối đa là 08 giờ trong một ngày và 48 giờ trong một tuần.",
+      "citations": [
+        "Đ105.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ105.K2",
+        "Đ105.K1",
+        "Đ146.K2",
+        "Đ146.K1",
+        "Đ107.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 4.201,
+      "prompt_tokens": 825,
+      "completion_tokens": 219
+    },
+    {
+      "id": "d13",
+      "question": "Số giờ làm thêm tối đa trong một tháng là bao nhiêu?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ107.K2"
+      ],
+      "answer": "Số giờ làm thêm tối đa trong một tháng là 40 giờ.",
+      "citations": [
+        "Đ107.K2"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ107.K2",
+        "Đ107.K3",
+        "Đ146.K2",
+        "Đ146.K1",
+        "Đ108.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.936,
+      "prompt_tokens": 1098,
+      "completion_tokens": 123
+    },
+    {
+      "id": "d14",
+      "question": "Người lao động được nghỉ Tết Âm lịch hưởng nguyên lương bao nhiêu ngày?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ112.K1"
+      ],
+      "answer": "Người lao động được nghỉ Tết Âm lịch hưởng nguyên lương 5 ngày.",
+      "citations": [
+        "Đ112.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ112.K1",
+        "Đ113.K1",
+        "Đ112.K2",
+        "Đ115.K1",
+        "Đ115.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.452,
+      "prompt_tokens": 949,
+      "completion_tokens": 165
+    },
+    {
+      "id": "d15",
+      "question": "Làm đủ 12 tháng, công việc điều kiện bình thường thì nghỉ hằng năm bao nhiêu ngày?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ113.K1"
+      ],
+      "answer": "Nếu làm đủ 12 tháng và công việc trong điều kiện bình thường, người lao động được nghỉ hằng năm 12 ngày làm việc.",
+      "citations": [
+        "Đ113.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ113.K1",
+        "Đ113.K2",
+        "Đ137.K4",
+        "Đ114",
+        "Đ169.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.486,
+      "prompt_tokens": 823,
+      "completion_tokens": 162
+    },
+    {
+      "id": "d16",
+      "question": "Cứ đủ 5 năm làm việc cho một người sử dụng lao động thì nghỉ hằng năm tăng thêm mấy ngày?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ114"
+      ],
+      "answer": "Tăng thêm 1 ngày nghỉ hằng năm.",
+      "citations": [
+        "Đ114"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ114",
+        "Đ113.K1",
+        "Đ113.K2",
+        "Đ113.K6",
+        "Đ113.K4"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.861,
+      "prompt_tokens": 779,
+      "completion_tokens": 172
+    },
+    {
+      "id": "d17",
+      "question": "Một hành vi vi phạm có bị áp dụng nhiều hình thức xử lý kỷ luật không?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ122.K2"
+      ],
+      "answer": "Không, một hành vi vi phạm không được áp dụng nhiều hình thức xử lý kỷ luật lao động.",
+      "citations": [
+        "Đ122.K2"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ122.K2",
+        "Đ122.K3",
+        "Đ217.K1",
+        "Đ125.K3",
+        "Đ127.K3"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.877,
+      "prompt_tokens": 744,
+      "completion_tokens": 188
+    },
+    {
+      "id": "d18",
+      "question": "Tự ý bỏ việc bao nhiêu ngày thì có thể bị sa thải?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ125.K4"
+      ],
+      "answer": "Nếu người lao động tự ý bỏ việc 5 ngày liên tục (hoặc 5 ngày cộng dồn trong 30 ngày) hoặc 20 ngày cộng dồn trong 365 ngày mà không có lý do chính đáng, người sử dụng lao động có thể áp dụng hình thức kỷ luật sa thải.",
+      "citations": [
+        "Đ125.K4",
+        "Đ36.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ125.K4",
+        "Đ36.K1",
+        "Đ128.K2",
+        "Đ177.K3",
+        "Đ99.K3"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.605,
+      "prompt_tokens": 1518,
+      "completion_tokens": 337
+    },
+    {
+      "id": "d19",
+      "question": "Lao động nữ mang thai từ tháng thứ mấy thì không được làm thêm giờ?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ137.K1"
+      ],
+      "answer": "Từ tháng thứ 07 (trừ trường hợp làm việc ở vùng cao, sâu, xa, biên giới, hải đảo thì từ tháng thứ 06).",
+      "citations": [
+        "Đ137.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ137.K1",
+        "Đ137.K2",
+        "Đ139.K1",
+        "Đ137.K4",
+        "Đ139.K4"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.254,
+      "prompt_tokens": 907,
+      "completion_tokens": 237
+    },
+    {
+      "id": "d20",
+      "question": "Nuôi con dưới 12 tháng tuổi thì lao động nữ được nghỉ bao nhiêu phút mỗi ngày?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ137.K4"
+      ],
+      "answer": "Lao động nữ trong thời gian nuôi con dưới 12 tháng tuổi được nghỉ 60 phút mỗi ngày.",
+      "citations": [
+        "Đ137.K4"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ137.K4",
+        "Đ137.K2",
+        "Đ137.K3",
+        "Đ139.K1",
+        "Đ113.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.803,
+      "prompt_tokens": 1006,
+      "completion_tokens": 176
+    },
+    {
+      "id": "d21",
+      "question": "Lao động nữ sinh con thì được nghỉ thai sản bao nhiêu tháng?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ139.K1"
+      ],
+      "answer": "Theo Điều 139 khoản 1, lao động nữ được nghỉ thai sản trước và sau khi sinh con tổng cộng 6 tháng (trường hợp sinh con thứ hai là 7 tháng; thời gian nghỉ trước sinh không quá 2 tháng).",
+      "citations": [
+        "Đ139.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ139.K1",
+        "Đ139.K5",
+        "Đ139.K4",
+        "Đ137.K3",
+        "Đ137.K4"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.01,
+      "prompt_tokens": 939,
+      "completion_tokens": 227
+    },
+    {
+      "id": "d22",
+      "question": "Nghỉ thai sản rồi muốn đi làm lại sớm thì phải đã nghỉ ít nhất bao nhiêu tháng?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ139.K4"
+      ],
+      "answer": "Theo khoản 4 Điều 139, người lao động nữ phải đã nghỉ ít nhất 04 tháng để có thể trở lại làm việc sớm.",
+      "citations": [
+        "Đ139.K4"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ139.K4",
+        "Đ139.K1",
+        "Đ139.K3",
+        "Đ137.K3",
+        "Đ140"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.935,
+      "prompt_tokens": 974,
+      "completion_tokens": 225
+    },
+    {
+      "id": "d23",
+      "question": "Mức lương tối thiểu được hiểu là gì?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ91.K1"
+      ],
+      "answer": "Mức lương tối thiểu là mức lương thấp nhất được trả cho người lao động làm công việc giản đơn nhất trong điều kiện lao động bình thường nhằm bảo đảm mức sống tối thiểu của người lao động và gia đình họ, phù hợp với điều kiện phát triển kinh tế - xã hội.",
+      "citations": [
+        "Đ91.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ91.K1",
+        "Đ91.K3",
+        "Đ91.K2",
+        "Đ91.K4",
+        "Đ3.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.375,
+      "prompt_tokens": 714,
+      "completion_tokens": 222
+    },
+    {
+      "id": "d24",
+      "question": "Thưởng được căn cứ vào những gì?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ104.K1"
+      ],
+      "answer": "Thưởng được căn cứ vào kết quả sản xuất, kinh doanh và mức độ hoàn thành công việc của người lao động.",
+      "citations": [
+        "Đ104.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ104.K1",
+        "Đ95.K1",
+        "Đ104.K2",
+        "Đ130.K1",
+        "Đ178.K3"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.99,
+      "prompt_tokens": 664,
+      "completion_tokens": 227
+    },
+    {
+      "id": "d25",
+      "question": "Thuế thu nhập cá nhân trên lương thử việc là bao nhiêu phần trăm?",
+      "answerable": false,
+      "gold_ids": [],
+      "answer": "Không đủ căn cứ để xác định tỷ lệ thuế thu nhập cá nhân trên lương thử việc.",
+      "citations": [],
+      "abstain": true,
+      "retrieved": [
+        "Đ26",
+        "Đ102.K3",
+        "Đ24.K3",
+        "Đ25.K2",
+        "Đ24.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.071,
+      "prompt_tokens": 649,
+      "completion_tokens": 229
+    },
+    {
+      "id": "d26",
+      "question": "Người lao động phải đóng bảo hiểm xã hội bao nhiêu phần trăm tiền lương?",
+      "answerable": false,
+      "gold_ids": [],
+      "answer": "Không đủ căn cứ để trả lời câu hỏi về tỷ lệ đóng bảo hiểm xã hội của người lao động.",
+      "citations": [],
+      "abstain": true,
+      "retrieved": [
+        "Đ102.K3",
+        "Đ168.K3",
+        "Đ41.K1",
+        "Đ168.K1",
+        "Đ168.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 2.677,
+      "prompt_tokens": 987,
+      "completion_tokens": 153
+    },
+    {
+      "id": "d27",
+      "question": "Lương tối thiểu vùng I năm 2026 là bao nhiêu đồng một tháng?",
+      "answerable": false,
+      "gold_ids": [],
+      "answer": "Không đủ căn cứ để trả lời câu hỏi về mức lương tối thiểu vùng I năm 2026.",
+      "citations": [],
+      "abstain": true,
+      "retrieved": [
+        "Đ219.K1",
+        "Đ91.K2",
+        "Đ91.K4",
+        "Đ129.K1",
+        "Đ91.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.924,
+      "prompt_tokens": 2063,
+      "completion_tokens": 184
+    },
+    {
+      "id": "d28",
+      "question": "Công ty có được bắt nhân viên mặc đồng phục màu xanh không?",
+      "answerable": false,
+      "gold_ids": [],
+      "answer": "Không đủ căn cứ để trả lời câu hỏi này.",
+      "citations": [],
+      "abstain": true,
+      "retrieved": [
+        "Đ30.K1",
+        "Đ175.K1",
+        "Đ127.K3",
+        "Đ70.K4",
+        "Đ3.K8"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.97,
+      "prompt_tokens": 1293,
+      "completion_tokens": 174
+    },
+    {
+      "id": "d29",
+      "question": "Thưởng Tết bắt buộc tối thiểu mấy tháng lương?",
+      "answerable": false,
+      "gold_ids": [],
+      "answer": "Không đủ căn cứ để trả lời câu hỏi về mức tối thiểu của thưởng Tết.",
+      "citations": [],
+      "abstain": true,
+      "retrieved": [
+        "Đ112.K1",
+        "Đ129.K1",
+        "Đ113.K1",
+        "Đ41.K1",
+        "Đ97.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 2.779,
+      "prompt_tokens": 1131,
+      "completion_tokens": 136
+    },
+    {
+      "id": "d30",
+      "question": "Lệ phí cấp giấy phép lao động cho người nước ngoài là bao nhiêu?",
+      "answerable": false,
+      "gold_ids": [],
+      "answer": "Không đủ căn cứ để trả lời câu hỏi về lệ phí cấp giấy phép lao động cho người nước ngoài.",
+      "citations": [],
+      "abstain": true,
+      "retrieved": [
+        "Đ154.K1",
+        "Đ154.K8",
+        "Đ34.K12",
+        "Đ154.K2",
+        "Đ154.K5"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.098,
+      "prompt_tokens": 657,
+      "completion_tokens": 198
+    }
+  ]
+}

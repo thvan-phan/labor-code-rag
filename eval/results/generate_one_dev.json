@@ -1,0 +1,25 @@
+{
+  "id": "d04",
+  "question": "Làm việc cần trình độ từ cao đẳng trở lên thì thử việc tối đa bao lâu?",
+  "split": "dev",
+  "model": "openai/gpt-oss-120b",
+  "gold_ids": [
+    "Đ25.K2"
+  ],
+  "answer": "Thời gian thử việc tối đa là 60 ngày.",
+  "citations": [
+    "Đ25.K2"
+  ],
+  "abstain": false,
+  "retrieved": [
+    "Đ25.K2",
+    "Đ25.K3",
+    "Đ25.K4",
+    "Đ25.K1",
+    "Đ24.K3"
+  ],
+  "citations_outside_retrieved": [],
+  "latency_seconds": 1.027,
+  "prompt_tokens": 748,
+  "completion_tokens": 211
+}
