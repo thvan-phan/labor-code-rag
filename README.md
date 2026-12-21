@@ -33,9 +33,18 @@ Sản phẩm là bảng thí nghiệm trên tập test, API demo.
 - Giao diện chat.
 - Docker.
 
+## Corpus
+
+Bản đã ghim là văn bản hợp nhất **18/VBHN-VPQH** ngày 12/02/2026 của Bộ luật Lao động 45/2019/QH14.
+
+- File: `data/raw/18-vbhn-vpqh.docx`
+- Ngày tải: 2026-12-19
+- SHA-256: `1386441b1f513defdd55186d7e65b8432dcac87c2e0d78676de25facb9c5e6ff`
+- Nguồn và lý do chọn file DOCX: [data/raw/SOURCE.md](data/raw/SOURCE.md)
+
 ## Trạng thái
 
-Repo có khung project: Python 3.11, `uv`, và các thư mục `data/`, `src/`, `eval/`, `tests/`.
+Repo có khung project và corpus đã ghim. Chưa cắt chunk, chưa có retrieval, eval hay API.
 
 ## Cài đặt
 

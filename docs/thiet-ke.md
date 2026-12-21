@@ -1,4 +1,4 @@
-# Hỏi đáp có căn cứ trên Bộ luật Lao động 2019
+# Hỏi đáp có căn cứ trên Bộ luật Lao động
 
 Spec đã chốt cho đồ án CV. Tài liệu này khóa phạm vi, kiến trúc, stack và định nghĩa “xong”. Chưa mô tả implementation.
 
@@ -6,15 +6,15 @@ Spec đã chốt cho đồ án CV. Tài liệu này khóa phạm vi, kiến trú
 
 ## 1. Phạm vi
 
-Corpus là **Bộ luật Lao động 2019 (45/2019/QH14)**: 17 chương, 220 điều.
+Corpus là **văn bản hợp nhất 18/VBHN-VPQH** ngày 12/02/2026 của Bộ luật Lao động 45/2019/QH14: 17 chương, 220 điều.
 
-- Lấy một bản hợp nhất đang hiệu lực từ nguồn chính thức: [vbpl.vn](https://vbpl.vn) hoặc [vanban.chinhphu.vn](https://vanban.chinhphu.vn).
-- Ghi số hiệu và ngày tải trong README.
+- Nguồn chính thức: [vanban.chinhphu.vn](https://vanban.chinhphu.vn/?docid=217002&pageid=27160). Bản ghim là file DOCX trên Công báo, vì PDF đính kèm là bản scan.
+- Số hiệu, ngày tải và mã băm ghi trong `data/raw/SOURCE.md` và README.
 - Kết quả là benchmark trên bản đã ghim, không phải tư vấn pháp lý.
 
 Đơn vị truy xuất là **khoản**.
 
-- Khoản dưới khoảng 40 từ thì gộp vào điều.
+- Mỗi khoản là một chunk riêng, kể cả khoản ngắn, để citation giữ được id cấp khoản. Nội dung chunk có kèm tên điều.
 - Điều không tách được khoản thì cả điều là một chunk. (chunk : đoạn luật gốc - khoản)
 - Corpus kỳ vọng dưới 2.000 đoạn. Tìm chính xác, không dùng vector database chạy server.
 
@@ -58,7 +58,7 @@ Ràng buộc sinh câu trả lời:
 | Vector | FAISS `IndexFlatIP` | Corpus nhỏ, kết quả chính xác |
 | Reranker | `BAAI/bge-reranker-v2-m3` | Chấm lại top-20 xuống top-5 trên CPU |
 | Trộn | RRF, k = 60 | |
-| Sinh câu trả lời | Gemini Flash, temperature 0, output JSON | Phương án không dùng API: Ollama + Qwen2.5-7B-Instruct |
+| Sinh câu trả lời | Groq, model `openai/gpt-oss-120b`, temperature 0, output JSON | Gói miễn phí, hỗ trợ JSON theo schema. Khóa đọc từ `GROQ_API_KEY`. Phương án không dùng API: Ollama + Qwen2.5-7B-Instruct |
 | API demo | FastAPI, `POST /ask` | Chưa làm giao diện chat |
 
 Máy 8GB thì bỏ dòng `Vietnamese_Embedding`. Các dòng còn lại vẫn chạy.
