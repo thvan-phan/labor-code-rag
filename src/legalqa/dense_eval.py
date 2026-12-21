@@ -44,12 +44,13 @@ def main() -> None:
         model.encode(queries, normalize_embeddings=True),
         dtype="float32",
     )
-    _, neighbors = index.search(query_vectors, 5)
+    _, neighbors = index.search(query_vectors, 10)
 
     hits = 0
     details = []
     for question, row in zip(questions, neighbors):
-        top5 = [ids[i] for i in row if i >= 0]
+        top10 = [ids[i] for i in row if i >= 0]
+        top5 = top10[:5]
         hit = bool(set(question["gold_ids"]) & set(top5))
         hits += int(hit)
         details.append(
@@ -58,6 +59,7 @@ def main() -> None:
                 "question": question["question"],
                 "gold_ids": question["gold_ids"],
                 "top5": top5,
+                "top10": top10,
                 "hit": hit,
             }
         )

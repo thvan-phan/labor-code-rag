@@ -68,7 +68,8 @@ def main() -> None:
         dense_top = [ids[i] for i in neighbors[0] if i >= 0]
 
         fused = rrf([bm25_top, dense_top])
-        top5 = fused[:5]
+        top10 = fused[:10]
+        top5 = top10[:5]
         hit = bool(set(question["gold_ids"]) & set(top5))
         hits += int(hit)
         details.append(
@@ -79,6 +80,7 @@ def main() -> None:
                 "bm25_top20": bm25_top,
                 "dense_top20": dense_top,
                 "top5": top5,
+                "top10": top10,
                 "hit": hit,
             }
         )

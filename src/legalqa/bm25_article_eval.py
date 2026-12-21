@@ -53,7 +53,8 @@ def main() -> None:
     for question in questions:
         scores = index.get_scores(tokenize(question["question"]))
         order = sorted(range(len(scores)), key=lambda i: (-scores[i], ids[i]))
-        top5 = [ids[i] for i in order[:5]]
+        top10 = [ids[i] for i in order[:10]]
+        top5 = top10[:5]
         gold = sorted({article_id(item) for item in question["gold_ids"]})
         hit = bool(set(gold) & set(top5))
         hits += int(hit)
@@ -63,6 +64,7 @@ def main() -> None:
                 "question": question["question"],
                 "gold_ids": gold,
                 "top5": top5,
+                "top10": top10,
                 "hit": hit,
             }
         )

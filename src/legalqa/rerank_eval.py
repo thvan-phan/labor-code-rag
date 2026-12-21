@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import time
 from pathlib import Path
 
 import faiss
@@ -17,14 +18,17 @@ ROOT = Path(__file__).resolve().parents[2]
 CHUNKS = ROOT / "data" / "processed" / "chunks.jsonl"
 DEV = ROOT / "data" / "eval" / "dev.jsonl"
 OUT = ROOT / "eval" / "results" / "hybrid_rerank_dev.json"
+LATENCY_OUT = ROOT / "eval" / "results" / "latency_retrieval_dev.json"
 EMBED_MODEL = "intfloat/multilingual-e5-small"
 RERANK_MODEL = "BAAI/bge-reranker-v2-m3"
 RERANK_POOL = 20
 
 
 def main() -> None:
+    setup_started = time.perf_counter()
     chunks = read_jsonl(CHUNKS)
-    questions = [q for q in read_jsonl(DEV) if q["answerable"]]
+    all_questions = read_jsonl(DEV)
+    questions = [q for q in all_questions if q["answerable"]]
     ids = [chunk["id"] for chunk in chunks]
     text_by_id = {chunk["id"]: chunk["text"] for chunk in chunks}
 
@@ -44,20 +48,27 @@ def main() -> None:
     dense_index.add(passage_vectors)
 
     reranker = CrossEncoder(RERANK_MODEL, max_length=512)
+    setup_seconds = time.perf_counter() - setup_started
 
     hits = 0
     details = []
-    for question in questions:
+    latency_rows = []
+    # Đo thời gian truy xuất cho cả câu không trả lời được, vì độ trễ đầu-cuối tính trên mọi câu.
+    for question in all_questions:
+        started = time.perf_counter()
         bm25_top = top_ids(bm25.get_scores(tokenize(question["question"])), ids, CANDIDATES)
+        bm25_done = time.perf_counter()
         query_vector = np.asarray(
             embedder.encode([f"query: {question['question']}"], normalize_embeddings=True),
             dtype="float32",
         )
         _, neighbors = dense_index.search(query_vector, CANDIDATES)
         dense_top = [ids[i] for i in neighbors[0] if i >= 0]
+        dense_done = time.perf_counter()
 
         # Reranker chỉ đọc nhóm đầu sau khi trộn, để giảm bộ nhớ và thời gian.
         pool = rrf([bm25_top, dense_top], k=RRF_K)[:RERANK_POOL]
+        fused_done = time.perf_counter()
         pairs = [(question["question"], text_by_id[doc_id]) for doc_id in pool]
         scores = reranker.predict(pairs, batch_size=4, show_progress_bar=False)
         ranked = [
@@ -67,7 +78,24 @@ def main() -> None:
                 key=lambda item: (-float(item[1]), item[0]),
             )
         ]
-        top5 = ranked[:5]
+        finished = time.perf_counter()
+        latency_rows.append(
+            {
+                "id": question["id"],
+                "answerable": question["answerable"],
+                "bm25_seconds": round(bm25_done - started, 4),
+                "dense_seconds": round(dense_done - bm25_done, 4),
+                "rrf_seconds": round(fused_done - dense_done, 4),
+                "rerank_seconds": round(finished - fused_done, 4),
+                "retrieval_seconds": round(finished - started, 4),
+            }
+        )
+
+        if not question["answerable"]:
+            continue
+
+        top10 = ranked[:10]
+        top5 = top10[:5]
         hit = bool(set(question["gold_ids"]) & set(top5))
         hits += int(hit)
         details.append(
@@ -77,6 +105,7 @@ def main() -> None:
                 "gold_ids": question["gold_ids"],
                 "rrf_pool": pool,
                 "top5": top5,
+                "top10": top10,
                 "hit": hit,
             }
         )
@@ -98,10 +127,23 @@ def main() -> None:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
+    latency_result = {
+        "config": "hybrid_rerank",
+        "split": "dev",
+        "n_questions": len(latency_rows),
+        "setup_seconds": round(setup_seconds, 3),
+        "setup_note": "Thời gian tải model và dựng chỉ mục, không tính vào độ trễ từng câu.",
+        "details": latency_rows,
+    }
+    LATENCY_OUT.write_text(
+        json.dumps(latency_result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+
     print(f"answerable={len(questions)} hits={hits} Recall@5={recall:.4f}")
     for row in result["misses"]:
         print(f"miss {row['id']} gold={row['gold_ids']} top5={row['top5']}")
     print(f"wrote {OUT.relative_to(ROOT)}")
+    print(f"wrote {LATENCY_OUT.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

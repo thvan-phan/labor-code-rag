@@ -1,0 +1,91 @@
+{
+  "split": "dev",
+  "retrieval": {
+    "bm25_article": {
+      "level": "article",
+      "n_answerable": 24,
+      "recall@5": 1.0,
+      "ndcg@10": 0.9791666666666666
+    },
+    "bm25_clause": {
+      "level": "clause",
+      "n_answerable": 24,
+      "recall@5": 0.9583333333333334,
+      "ndcg@10": 0.9577973725283117
+    },
+    "dense_e5_small": {
+      "level": "clause",
+      "n_answerable": 24,
+      "recall@5": 1.0,
+      "ndcg@10": 0.9330328858630988
+    },
+    "hybrid_rrf": {
+      "level": "clause",
+      "n_answerable": 24,
+      "recall@5": 1.0,
+      "ndcg@10": 0.9692441461309548
+    },
+    "hybrid_rerank": {
+      "level": "clause",
+      "n_answerable": 24,
+      "recall@5": 1.0,
+      "ndcg@10": 0.9846220730654774
+    }
+  },
+  "generation": {
+    "n_questions": 30,
+    "citation_precision": 0.96,
+    "citation_precision_counts": {
+      "correct_cited_ids": 24,
+      "cited_ids": 25
+    },
+    "citation_recall": 1.0,
+    "citation_recall_counts": {
+      "gold_ids_cited": 24,
+      "gold_ids": 24
+    },
+    "abstain_accuracy": 1.0,
+    "abstain_counts": {
+      "refused": 6,
+      "unanswerable": 6
+    },
+    "false_refusal_rate": 0.0,
+    "false_refusal_counts": {
+      "refused": 0,
+      "answerable": 24
+    },
+    "citations_outside_retrieved": []
+  },
+  "latency": {
+    "n_questions": 30,
+    "retrieval_seconds": {
+      "p50": 2.6382,
+      "p95": 4.1502
+    },
+    "rerank_seconds": {
+      "p50": 2.5376,
+      "p95": 4.0236
+    },
+    "generation_seconds": {
+      "p50": 1.1445,
+      "p95": 2.8213
+    },
+    "end_to_end_seconds": {
+      "p50": 3.8608,
+      "p95": 6.6994
+    },
+    "setup_seconds": 49.27,
+    "note": "Đầu-cuối = truy xuất (BM25 + dense + RRF + rerank) + gọi Groq. Không gồm thời gian tải model và thời gian chờ giữa các request."
+  },
+  "cost": {
+    "model": "openai/gpt-oss-120b",
+    "prompt_tokens": 28696,
+    "completion_tokens": 5835,
+    "avg_prompt_tokens": 956.5,
+    "avg_completion_tokens": 194.5,
+    "price_per_million_input_usd": 0.0,
+    "price_per_million_output_usd": 0.0,
+    "estimated_cost_per_query_usd": 0.0,
+    "note": "Gói Groq miễn phí có đơn giá 0. Retrieval local tính là 0 đồng."
+  }
+}
