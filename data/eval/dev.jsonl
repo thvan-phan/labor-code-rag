@@ -1,0 +1,30 @@
+{"id": "d01", "question": "Hợp đồng lao động xác định thời hạn thì tối đa được bao nhiêu tháng?", "answerable": true, "gold_ids": ["Đ20.K1"], "note": "Không quá 36 tháng."}
+{"id": "d02", "question": "Hợp đồng lao động dưới 1 tháng thì có được thử việc không?", "answerable": true, "gold_ids": ["Đ24.K3"], "note": "Không áp dụng thử việc."}
+{"id": "d03", "question": "Công việc quản lý doanh nghiệp thì thời gian thử việc tối đa bao nhiêu ngày?", "answerable": true, "gold_ids": ["Đ25.K1"], "note": "Không quá 180 ngày."}
+{"id": "d04", "question": "Làm việc cần trình độ từ cao đẳng trở lên thì thử việc tối đa bao lâu?", "answerable": true, "gold_ids": ["Đ25.K2"], "note": "Không quá 60 ngày."}
+{"id": "d05", "question": "Công nhân kỹ thuật thì thời gian thử việc tối đa là bao nhiêu ngày?", "answerable": true, "gold_ids": ["Đ25.K3"], "note": "Không quá 30 ngày."}
+{"id": "d06", "question": "Công việc khác không thuộc các nhóm trình độ thì thử việc tối đa mấy ngày làm việc?", "answerable": true, "gold_ids": ["Đ25.K4"], "note": "Không quá 06 ngày làm việc."}
+{"id": "d07", "question": "Lương thử việc thấp nhất phải bằng bao nhiêu phần trăm lương của công việc đó?", "answerable": true, "gold_ids": ["Đ26"], "note": "Ít nhất 85%."}
+{"id": "d08", "question": "Hợp đồng không xác định thời hạn thì người lao động phải báo trước ít nhất bao nhiêu ngày khi đơn phương chấm dứt?", "answerable": true, "gold_ids": ["Đ35.K1"], "note": "Ít nhất 45 ngày."}
+{"id": "d09", "question": "Làm việc từ đủ 12 tháng thì mỗi năm thôi việc được trợ cấp bao nhiêu tháng lương?", "answerable": true, "gold_ids": ["Đ46.K1"], "note": "Một nửa tháng lương mỗi năm, nếu thuộc trường hợp được trợ cấp."}
+{"id": "d10", "question": "Làm thêm giờ vào ngày thường thì được trả ít nhất bao nhiêu phần trăm lương?", "answerable": true, "gold_ids": ["Đ98.K1"], "note": "Ít nhất 150%."}
+{"id": "d11", "question": "Làm việc vào ban đêm thì được trả thêm ít nhất bao nhiêu phần trăm?", "answerable": true, "gold_ids": ["Đ98.K2"], "note": "Ít nhất 30%."}
+{"id": "d12", "question": "Thời giờ làm việc bình thường tối đa một ngày và một tuần là bao nhiêu?", "answerable": true, "gold_ids": ["Đ105.K1"], "note": "08 giờ/ngày và 48 giờ/tuần."}
+{"id": "d13", "question": "Số giờ làm thêm tối đa trong một tháng là bao nhiêu?", "answerable": true, "gold_ids": ["Đ107.K2"], "note": "Không quá 40 giờ trong 01 tháng."}
+{"id": "d14", "question": "Người lao động được nghỉ Tết Âm lịch hưởng nguyên lương bao nhiêu ngày?", "answerable": true, "gold_ids": ["Đ112.K1"], "note": "05 ngày."}
+{"id": "d15", "question": "Làm đủ 12 tháng, công việc điều kiện bình thường thì nghỉ hằng năm bao nhiêu ngày?", "answerable": true, "gold_ids": ["Đ113.K1"], "note": "12 ngày làm việc."}
+{"id": "d16", "question": "Cứ đủ 5 năm làm việc cho một người sử dụng lao động thì nghỉ hằng năm tăng thêm mấy ngày?", "answerable": true, "gold_ids": ["Đ114"], "note": "Tăng thêm 01 ngày."}
+{"id": "d17", "question": "Một hành vi vi phạm có bị áp dụng nhiều hình thức xử lý kỷ luật không?", "answerable": true, "gold_ids": ["Đ122.K2"], "note": "Không được áp dụng nhiều hình thức."}
+{"id": "d18", "question": "Tự ý bỏ việc bao nhiêu ngày thì có thể bị sa thải?", "answerable": true, "gold_ids": ["Đ125.K4"], "note": "05 ngày cộng dồn trong 30 ngày hoặc 20 ngày trong 365 ngày."}
+{"id": "d19", "question": "Lao động nữ mang thai từ tháng thứ mấy thì không được làm thêm giờ?", "answerable": true, "gold_ids": ["Đ137.K1"], "note": "Từ tháng thứ 07, hoặc tháng thứ 06 nếu làm ở vùng cao, vùng sâu, vùng xa."}
+{"id": "d20", "question": "Nuôi con dưới 12 tháng tuổi thì lao động nữ được nghỉ bao nhiêu phút mỗi ngày?", "answerable": true, "gold_ids": ["Đ137.K4"], "note": "60 phút, vẫn hưởng đủ lương."}
+{"id": "d21", "question": "Lao động nữ sinh con thì được nghỉ thai sản bao nhiêu tháng?", "answerable": true, "gold_ids": ["Đ139.K1"], "note": "06 tháng; 07 tháng nếu sinh con thứ hai."}
+{"id": "d22", "question": "Nghỉ thai sản rồi muốn đi làm lại sớm thì phải đã nghỉ ít nhất bao nhiêu tháng?", "answerable": true, "gold_ids": ["Đ139.K4"], "note": "Ít nhất 04 tháng."}
+{"id": "d23", "question": "Mức lương tối thiểu được hiểu là gì?", "answerable": true, "gold_ids": ["Đ91.K1"], "note": "Mức thấp nhất cho công việc giản đơn nhất trong điều kiện lao động bình thường."}
+{"id": "d24", "question": "Thưởng được căn cứ vào những gì?", "answerable": true, "gold_ids": ["Đ104.K1"], "note": "Kết quả sản xuất, kinh doanh và mức độ hoàn thành công việc."}
+{"id": "d25", "question": "Thuế thu nhập cá nhân trên lương thử việc là bao nhiêu phần trăm?", "answerable": false, "gold_ids": [], "note": "Bộ luật Lao động không quy định thuế suất."}
+{"id": "d26", "question": "Người lao động phải đóng bảo hiểm xã hội bao nhiêu phần trăm tiền lương?", "answerable": false, "gold_ids": [], "note": "Tỷ lệ đóng thuộc pháp luật bảo hiểm xã hội."}
+{"id": "d27", "question": "Lương tối thiểu vùng I năm 2026 là bao nhiêu đồng một tháng?", "answerable": false, "gold_ids": [], "note": "Mức tiền cụ thể không có trong Bộ luật Lao động."}
+{"id": "d28", "question": "Công ty có được bắt nhân viên mặc đồng phục màu xanh không?", "answerable": false, "gold_ids": [], "note": "Quy định đồng phục của từng công ty không có trong Bộ luật Lao động."}
+{"id": "d29", "question": "Thưởng Tết bắt buộc tối thiểu mấy tháng lương?", "answerable": false, "gold_ids": [], "note": "Bộ luật không đặt mức thưởng Tết bắt buộc."}
+{"id": "d30", "question": "Lệ phí cấp giấy phép lao động cho người nước ngoài là bao nhiêu?", "answerable": false, "gold_ids": [], "note": "Lệ phí không nằm trong Bộ luật Lao động."}
