@@ -1,0 +1,372 @@
+{
+  "config": "dense_e5_small",
+  "model": "intfloat/multilingual-e5-small",
+  "split": "dev",
+  "level": "clause",
+  "n_answerable": 24,
+  "hits": 24,
+  "recall@5": 1.0,
+  "misses": [],
+  "details": [
+    {
+      "id": "d01",
+      "question": "Hợp đồng lao động xác định thời hạn thì tối đa được bao nhiêu tháng?",
+      "gold_ids": [
+        "Đ20.K1"
+      ],
+      "top5": [
+        "Đ20.K1",
+        "Đ20.K2",
+        "Đ155",
+        "Đ162.K2",
+        "Đ14.K2"
+      ],
+      "hit": true
+    },
+    {
+      "id": "d02",
+      "question": "Hợp đồng lao động dưới 1 tháng thì có được thử việc không?",
+      "gold_ids": [
+        "Đ24.K3"
+      ],
+      "top5": [
+        "Đ24.K3",
+        "Đ21.K1",
+        "Đ24.K1",
+        "Đ14.K2",
+        "Đ41.K1"
+      ],
+      "hit": true
+    },
+    {
+      "id": "d03",
+      "question": "Công việc quản lý doanh nghiệp thì thời gian thử việc tối đa bao nhiêu ngày?",
+      "gold_ids": [
+        "Đ25.K1"
+      ],
+      "top5": [
+        "Đ25.K1",
+        "Đ25.K4",
+        "Đ25.K2",
+        "Đ25.K3",
+        "Đ116"
+      ],
+      "hit": true
+    },
+    {
+      "id": "d04",
+      "question": "Làm việc cần trình độ từ cao đẳng trở lên thì thử việc tối đa bao lâu?",
+      "gold_ids": [
+        "Đ25.K2"
+      ],
+      "top5": [
+        "Đ25.K2",
+        "Đ25.K3",
+        "Đ25.K1",
+        "Đ25.K4",
+        "Đ116"
+      ],
+      "hit": true
+    },
+    {
+      "id": "d05",
+      "question": "Công nhân kỹ thuật thì thời gian thử việc tối đa là bao nhiêu ngày?",
+      "gold_ids": [
+        "Đ25.K3"
+      ],
+      "top5": [
+        "Đ25.K3",
+        "Đ25.K2",
+        "Đ25.K1",
+        "Đ25.K4",
+        "Đ116"
+      ],
+      "hit": true
+    },
+    {
+      "id": "d06",
+      "question": "Công việc khác không thuộc các nhóm trình độ thì thử việc tối đa mấy ngày làm việc?",
+      "gold_ids": [
+        "Đ25.K4"
+      ],
+      "top5": [
+        "Đ25.K4",
+        "Đ25.K2",
+        "Đ25.K3",
+        "Đ25.K1",
+        "Đ116"
+      ],
+      "hit": true
+    },
+    {
+      "id": "d07",
+      "question": "Lương thử việc thấp nhất phải bằng bao nhiêu phần trăm lương của công việc đó?",
+      "gold_ids": [
+        "Đ26"
+      ],
+      "top5": [
+        "Đ26",
+        "Đ24.K3",
+        "Đ91.K1",
+        "Đ25.K1",
+        "Đ107.K3"
+      ],
+      "hit": true
+    },
+    {
+      "id": "d08",
+      "question": "Hợp đồng không xác định thời hạn thì người lao động phải báo trước ít nhất bao nhiêu ngày khi đơn phương chấm dứt?",
+      "gold_ids": [
+        "Đ35.K1"
+      ],
+      "top5": [
+        "Đ36.K2",
+        "Đ35.K1",
+        "Đ162.K2",
+        "Đ36.K3",
+        "Đ38"
+      ],
+      "hit": true
+    },
+    {
+      "id": "d09",
+      "question": "Làm việc từ đủ 12 tháng thì mỗi năm thôi việc được trợ cấp bao nhiêu tháng lương?",
+      "gold_ids": [
+        "Đ46.K1"
+      ],
+      "top5": [
+        "Đ46.K1",
+        "Đ46.K3",
+        "Đ47.K1",
+        "Đ46.K2",
+        "Đ41.K1"
+      ],
+      "hit": true
+    },
+    {
+      "id": "d10",
+      "question": "Làm thêm giờ vào ngày thường thì được trả ít nhất bao nhiêu phần trăm lương?",
+      "gold_ids": [
+        "Đ98.K1"
+      ],
+      "top5": [
+        "Đ98.K1",
+        "Đ98.K3",
+        "Đ98.K2",
+        "Đ98.K4",
+        "Đ107.K1"
+      ],
+      "hit": true
+    },
+    {
+      "id": "d11",
+      "question": "Làm việc vào ban đêm thì được trả thêm ít nhất bao nhiêu phần trăm?",
+      "gold_ids": [
+        "Đ98.K2"
+      ],
+      "top5": [
+        "Đ98.K2",
+        "Đ98.K3",
+        "Đ98.K1",
+        "Đ98.K4",
+        "Đ57.K3"
+      ],
+      "hit": true
+    },
+    {
+      "id": "d12",
+      "question": "Thời giờ làm việc bình thường tối đa một ngày và một tuần là bao nhiêu?",
+      "gold_ids": [
+        "Đ105.K1"
+      ],
+      "top5": [
+        "Đ105.K1",
+        "Đ105.K2",
+        "Đ111.K1",
+        "Đ116",
+        "Đ107.K2"
+      ],
+      "hit": true
+    },
+    {
+      "id": "d13",
+      "question": "Số giờ làm thêm tối đa trong một tháng là bao nhiêu?",
+      "gold_ids": [
+        "Đ107.K2"
+      ],
+      "top5": [
+        "Đ107.K1",
+        "Đ107.K2",
+        "Đ108.K2",
+        "Đ107.K3",
+        "Đ108.K1"
+      ],
+      "hit": true
+    },
+    {
+      "id": "d14",
+      "question": "Người lao động được nghỉ Tết Âm lịch hưởng nguyên lương bao nhiêu ngày?",
+      "gold_ids": [
+        "Đ112.K1"
+      ],
+      "top5": [
+        "Đ112.K1",
+        "Đ113.K1",
+        "Đ112.K2",
+        "Đ111.K3",
+        "Đ115.K2"
+      ],
+      "hit": true
+    },
+    {
+      "id": "d15",
+      "question": "Làm đủ 12 tháng, công việc điều kiện bình thường thì nghỉ hằng năm bao nhiêu ngày?",
+      "gold_ids": [
+        "Đ113.K1"
+      ],
+      "top5": [
+        "Đ113.K2",
+        "Đ113.K1",
+        "Đ113.K4",
+        "Đ114",
+        "Đ111.K1"
+      ],
+      "hit": true
+    },
+    {
+      "id": "d16",
+      "question": "Cứ đủ 5 năm làm việc cho một người sử dụng lao động thì nghỉ hằng năm tăng thêm mấy ngày?",
+      "gold_ids": [
+        "Đ114"
+      ],
+      "top5": [
+        "Đ114",
+        "Đ113.K2",
+        "Đ113.K1",
+        "Đ113.K4",
+        "Đ219.K1"
+      ],
+      "hit": true
+    },
+    {
+      "id": "d17",
+      "question": "Một hành vi vi phạm có bị áp dụng nhiều hình thức xử lý kỷ luật không?",
+      "gold_ids": [
+        "Đ122.K2"
+      ],
+      "top5": [
+        "Đ122.K3",
+        "Đ217.K1",
+        "Đ122.K2",
+        "Đ127.K3",
+        "Đ125.K3"
+      ],
+      "hit": true
+    },
+    {
+      "id": "d18",
+      "question": "Tự ý bỏ việc bao nhiêu ngày thì có thể bị sa thải?",
+      "gold_ids": [
+        "Đ125.K4"
+      ],
+      "top5": [
+        "Đ125.K4",
+        "Đ125.K3",
+        "Đ177.K3",
+        "Đ137.K3",
+        "Đ34.K8"
+      ],
+      "hit": true
+    },
+    {
+      "id": "d19",
+      "question": "Lao động nữ mang thai từ tháng thứ mấy thì không được làm thêm giờ?",
+      "gold_ids": [
+        "Đ137.K1"
+      ],
+      "top5": [
+        "Đ137.K1",
+        "Đ139.K1",
+        "Đ139.K4",
+        "Đ137.K4",
+        "Đ137.K2"
+      ],
+      "hit": true
+    },
+    {
+      "id": "d20",
+      "question": "Nuôi con dưới 12 tháng tuổi thì lao động nữ được nghỉ bao nhiêu phút mỗi ngày?",
+      "gold_ids": [
+        "Đ137.K4"
+      ],
+      "top5": [
+        "Đ137.K4",
+        "Đ139.K1",
+        "Đ139.K5",
+        "Đ137.K3",
+        "Đ37.K3"
+      ],
+      "hit": true
+    },
+    {
+      "id": "d21",
+      "question": "Lao động nữ sinh con thì được nghỉ thai sản bao nhiêu tháng?",
+      "gold_ids": [
+        "Đ139.K1"
+      ],
+      "top5": [
+        "Đ139.K1",
+        "Đ139.K5",
+        "Đ137.K4",
+        "Đ139.K2",
+        "Đ139.K4"
+      ],
+      "hit": true
+    },
+    {
+      "id": "d22",
+      "question": "Nghỉ thai sản rồi muốn đi làm lại sớm thì phải đã nghỉ ít nhất bao nhiêu tháng?",
+      "gold_ids": [
+        "Đ139.K4"
+      ],
+      "top5": [
+        "Đ139.K4",
+        "Đ139.K1",
+        "Đ137.K4",
+        "Đ139.K2",
+        "Đ139.K3"
+      ],
+      "hit": true
+    },
+    {
+      "id": "d23",
+      "question": "Mức lương tối thiểu được hiểu là gì?",
+      "gold_ids": [
+        "Đ91.K1"
+      ],
+      "top5": [
+        "Đ91.K1",
+        "Đ91.K3",
+        "Đ91.K2",
+        "Đ91.K4",
+        "Đ90.K2"
+      ],
+      "hit": true
+    },
+    {
+      "id": "d24",
+      "question": "Thưởng được căn cứ vào những gì?",
+      "gold_ids": [
+        "Đ104.K1"
+      ],
+      "top5": [
+        "Đ104.K1",
+        "Đ104.K2",
+        "Đ30.K1",
+        "Đ175.K2",
+        "Đ5.K1"
+      ],
+      "hit": true
+    }
+  ]
+}
