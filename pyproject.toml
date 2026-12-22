@@ -13,3 +13,12 @@ dependencies = [
     "sentence-transformers>=6.3.0",
     "underthesea>=9.5.0",
 ]
+
+[tool.pytest.ini_options]
+pythonpath = ["src/legalqa"]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

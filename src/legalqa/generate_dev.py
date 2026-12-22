@@ -14,7 +14,6 @@ from rank_bm25 import BM25Okapi
 from sentence_transformers import CrossEncoder, SentenceTransformer
 
 from bm25_eval import read_jsonl, tokenize
-from generate_one import MODEL, SCHEMA, SYSTEM
 from hybrid_eval import CANDIDATES, RRF_K, rrf, top_ids
 from rerank_eval import EMBED_MODEL, RERANK_MODEL, RERANK_POOL
 
@@ -24,6 +23,34 @@ DEV = ROOT / "data" / "eval" / "dev.jsonl"
 OUT = ROOT / "eval" / "results" / "generate_dev.json"
 # Giãn các lần gọi để nằm dưới giới hạn request và token mỗi phút.
 REQUEST_INTERVAL = 10.0
+MODEL = "openai/gpt-oss-120b"
+
+SCHEMA = {
+    "type": "object",
+    "properties": {
+        "answer": {"type": "string"},
+        "citations": {"type": "array", "items": {"type": "string"}},
+        "abstain": {"type": "boolean"},
+    },
+    "required": ["answer", "citations", "abstain"],
+    "additionalProperties": False,
+}
+
+SYSTEM = """Bạn trả lời câu hỏi về Bộ luật Lao động Việt Nam.
+Chỉ dùng nội dung các khoản được cung cấp.
+citations chỉ được chứa id của các khoản được cung cấp và thực sự là căn cứ cho câu trả lời.
+Nếu các khoản được cung cấp không đủ để trả lời, đặt abstain = true, citations = [] và answer nói rằng không đủ căn cứ.
+Trả lời ngắn gọn bằng tiếng Việt."""
+
+
+def apply_citation_guard(output: dict, retrieved: list[str]) -> dict:
+    """Chỉ giữ citation nằm trong top-5, và bỏ citation khi model từ chối trả lời."""
+    guarded = dict(output)
+    if guarded["abstain"]:
+        guarded["citations"] = []
+    else:
+        guarded["citations"] = [doc_id for doc_id in guarded["citations"] if doc_id in retrieved]
+    return guarded
 
 
 def retrieve_all(questions: list[dict], chunks: list[dict]) -> dict[str, list[str]]:
@@ -126,7 +153,8 @@ def main() -> None:
 
         retrieved = retrieved_by_id[question["id"]]
         response, latency = generate(client, question["question"], retrieved, text_by_id)
-        output = json.loads(response.choices[0].message.content)
+        raw_output = json.loads(response.choices[0].message.content)
+        output = apply_citation_guard(raw_output, retrieved)
         usage = response.usage
         row = {
             "id": question["id"],
@@ -137,8 +165,9 @@ def main() -> None:
             "citations": output["citations"],
             "abstain": output["abstain"],
             "retrieved": retrieved,
+            # Ghi citation gốc nằm ngoài top-5 để còn thấy model đã vi phạm.
             "citations_outside_retrieved": [
-                doc_id for doc_id in output["citations"] if doc_id not in retrieved
+                doc_id for doc_id in raw_output["citations"] if doc_id not in retrieved
             ],
             "generation_latency_seconds": round(latency, 3),
             "prompt_tokens": usage.prompt_tokens if usage else None,
