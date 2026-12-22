@@ -1,7 +1,8 @@
-"""Đo BM25 trên chunk theo khoản bằng tập dev."""
+"""Đo BM25 trên chunk theo khoản bằng tập dev hoặc test."""
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import unicodedata
@@ -12,8 +13,15 @@ from underthesea import word_tokenize
 
 ROOT = Path(__file__).resolve().parents[2]
 CHUNKS = ROOT / "data" / "processed" / "chunks.jsonl"
-DEV = ROOT / "data" / "eval" / "dev.jsonl"
-OUT = ROOT / "eval" / "results" / "bm25_clause_dev.json"
+EVAL_DIR = ROOT / "data" / "eval"
+RESULTS = ROOT / "eval" / "results"
+
+
+def parse_split() -> str:
+    parser = argparse.ArgumentParser()
+    # Mặc định là dev để lệnh cũ vẫn chấm tập dev.
+    parser.add_argument("--split", choices=["dev", "test"], default="dev")
+    return parser.parse_args().split
 
 
 def read_jsonl(path: Path) -> list[dict]:
@@ -29,8 +37,10 @@ def tokenize(text: str) -> list[str]:
 
 
 def main() -> None:
+    split = parse_split()
+    out = RESULTS / f"bm25_clause_{split}.json"
     chunks = read_jsonl(CHUNKS)
-    questions = [q for q in read_jsonl(DEV) if q["answerable"]]
+    questions = [q for q in read_jsonl(EVAL_DIR / f"{split}.jsonl") if q["answerable"]]
 
     ids = [chunk["id"] for chunk in chunks]
     index = BM25Okapi([tokenize(chunk["text"]) for chunk in chunks])
@@ -58,20 +68,20 @@ def main() -> None:
     recall = hits / len(questions)
     result = {
         "config": "bm25_clause",
-        "split": "dev",
+        "split": split,
         "n_answerable": len(questions),
         "hits": hits,
         "recall@5": recall,
         "misses": [row for row in details if not row["hit"]],
         "details": details,
     }
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     print(f"answerable={len(questions)} hits={hits} Recall@5={recall:.4f}")
     for row in result["misses"]:
         print(f"miss {row['id']} gold={row['gold_ids']} top5={row['top5']}")
-    print(f"wrote {OUT.relative_to(ROOT)}")
+    print(f"wrote {out.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

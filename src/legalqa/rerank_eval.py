@@ -11,23 +11,23 @@ import numpy as np
 from rank_bm25 import BM25Okapi
 from sentence_transformers import CrossEncoder, SentenceTransformer
 
-from bm25_eval import read_jsonl, tokenize
+from bm25_eval import EVAL_DIR, RESULTS, parse_split, read_jsonl, tokenize
 from hybrid_eval import CANDIDATES, RRF_K, rrf, top_ids
 
 ROOT = Path(__file__).resolve().parents[2]
 CHUNKS = ROOT / "data" / "processed" / "chunks.jsonl"
-DEV = ROOT / "data" / "eval" / "dev.jsonl"
-OUT = ROOT / "eval" / "results" / "hybrid_rerank_dev.json"
-LATENCY_OUT = ROOT / "eval" / "results" / "latency_retrieval_dev.json"
 EMBED_MODEL = "intfloat/multilingual-e5-small"
 RERANK_MODEL = "BAAI/bge-reranker-v2-m3"
 RERANK_POOL = 20
 
 
 def main() -> None:
+    split = parse_split()
+    out = RESULTS / f"hybrid_rerank_{split}.json"
+    latency_out = RESULTS / f"latency_retrieval_{split}.json"
     setup_started = time.perf_counter()
     chunks = read_jsonl(CHUNKS)
-    all_questions = read_jsonl(DEV)
+    all_questions = read_jsonl(EVAL_DIR / f"{split}.jsonl")
     questions = [q for q in all_questions if q["answerable"]]
     ids = [chunk["id"] for chunk in chunks]
     text_by_id = {chunk["id"]: chunk["text"] for chunk in chunks}
@@ -116,7 +116,7 @@ def main() -> None:
         "reranker": RERANK_MODEL,
         "rrf_k": RRF_K,
         "rerank_pool": RERANK_POOL,
-        "split": "dev",
+        "split": split,
         "level": "clause",
         "n_answerable": len(questions),
         "hits": hits,
@@ -124,26 +124,26 @@ def main() -> None:
         "misses": [row for row in details if not row["hit"]],
         "details": details,
     }
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     latency_result = {
         "config": "hybrid_rerank",
-        "split": "dev",
+        "split": split,
         "n_questions": len(latency_rows),
         "setup_seconds": round(setup_seconds, 3),
         "setup_note": "Thời gian tải model và dựng chỉ mục, không tính vào độ trễ từng câu.",
         "details": latency_rows,
     }
-    LATENCY_OUT.write_text(
+    latency_out.write_text(
         json.dumps(latency_result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
 
     print(f"answerable={len(questions)} hits={hits} Recall@5={recall:.4f}")
     for row in result["misses"]:
         print(f"miss {row['id']} gold={row['gold_ids']} top5={row['top5']}")
-    print(f"wrote {OUT.relative_to(ROOT)}")
-    print(f"wrote {LATENCY_OUT.relative_to(ROOT)}")
+    print(f"wrote {out.relative_to(ROOT)}")
+    print(f"wrote {latency_out.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

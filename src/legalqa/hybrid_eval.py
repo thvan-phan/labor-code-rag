@@ -11,12 +11,10 @@ import numpy as np
 from rank_bm25 import BM25Okapi
 from sentence_transformers import SentenceTransformer
 
-from bm25_eval import read_jsonl, tokenize
+from bm25_eval import EVAL_DIR, RESULTS, parse_split, read_jsonl, tokenize
 
 ROOT = Path(__file__).resolve().parents[2]
 CHUNKS = ROOT / "data" / "processed" / "chunks.jsonl"
-DEV = ROOT / "data" / "eval" / "dev.jsonl"
-OUT = ROOT / "eval" / "results" / "hybrid_rrf_dev.json"
 MODEL_NAME = "intfloat/multilingual-e5-small"
 CANDIDATES = 20
 RRF_K = 60
@@ -36,8 +34,10 @@ def rrf(rankings: list[list[str]], k: int = RRF_K) -> list[str]:
 
 
 def main() -> None:
+    split = parse_split()
+    out = RESULTS / f"hybrid_rrf_{split}.json"
     chunks = read_jsonl(CHUNKS)
-    questions = [q for q in read_jsonl(DEV) if q["answerable"]]
+    questions = [q for q in read_jsonl(EVAL_DIR / f"{split}.jsonl") if q["answerable"]]
     ids = [chunk["id"] for chunk in chunks]
 
     bm25 = BM25Okapi([tokenize(chunk["text"]) for chunk in chunks])
@@ -90,7 +90,7 @@ def main() -> None:
         "config": "hybrid_rrf",
         "rrf_k": RRF_K,
         "candidates_per_retriever": CANDIDATES,
-        "split": "dev",
+        "split": split,
         "level": "clause",
         "n_answerable": len(questions),
         "hits": hits,
@@ -98,13 +98,13 @@ def main() -> None:
         "misses": [row for row in details if not row["hit"]],
         "details": details,
     }
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     print(f"answerable={len(questions)} hits={hits} Recall@5={recall:.4f}")
     for row in result["misses"]:
         print(f"miss {row['id']} gold={row['gold_ids']} top5={row['top5']}")
-    print(f"wrote {OUT.relative_to(ROOT)}")
+    print(f"wrote {out.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

@@ -9,18 +9,18 @@ import faiss
 import numpy as np
 from sentence_transformers import SentenceTransformer
 
-from bm25_eval import read_jsonl
+from bm25_eval import EVAL_DIR, RESULTS, parse_split, read_jsonl
 
 ROOT = Path(__file__).resolve().parents[2]
 CHUNKS = ROOT / "data" / "processed" / "chunks.jsonl"
-DEV = ROOT / "data" / "eval" / "dev.jsonl"
-OUT = ROOT / "eval" / "results" / "dense_e5_small_dev.json"
 MODEL_NAME = "intfloat/multilingual-e5-small"
 
 
 def main() -> None:
+    split = parse_split()
+    out = RESULTS / f"dense_e5_small_{split}.json"
     chunks = read_jsonl(CHUNKS)
-    questions = [q for q in read_jsonl(DEV) if q["answerable"]]
+    questions = [q for q in read_jsonl(EVAL_DIR / f"{split}.jsonl") if q["answerable"]]
     ids = [chunk["id"] for chunk in chunks]
 
     model = SentenceTransformer(MODEL_NAME)
@@ -68,7 +68,7 @@ def main() -> None:
     result = {
         "config": "dense_e5_small",
         "model": MODEL_NAME,
-        "split": "dev",
+        "split": split,
         "level": "clause",
         "n_answerable": len(questions),
         "hits": hits,
@@ -76,13 +76,13 @@ def main() -> None:
         "misses": [row for row in details if not row["hit"]],
         "details": details,
     }
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     print(f"answerable={len(questions)} hits={hits} Recall@5={recall:.4f}")
     for row in result["misses"]:
         print(f"miss {row['id']} gold={row['gold_ids']} top5={row['top5']}")
-    print(f"wrote {OUT.relative_to(ROOT)}")
+    print(f"wrote {out.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
