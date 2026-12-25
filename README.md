@@ -60,7 +60,7 @@ Tập test có 100 câu: 80 câu có đáp án và 20 câu không có đáp án.
 
 False refusal rate của hybrid + reranker là 0.0000. Citation recall còn 79/80 vì t016 trả lời đúng “30 ngày”, nhưng citation bị loại khi id được ghi kèm dấu ngoặc vuông.
 
-Câu dùng cho CV: trên 100 câu test, hybrid + reranker đạt Recall@5 1.0000 và citation precision 0.8977, p95 đầu-cuối 10.1587 giây, chi phí 0 USD mỗi câu. BM25 trên khoản đạt Recall@5 0.9875.
+Trên 100 câu test, hybrid + reranker đạt Recall@5 1.0000 và citation precision 0.8977, p95 đầu-cuối 10.1587 giây, chi phí 0 USD mỗi câu. BM25 trên khoản đạt Recall@5 0.9875.
 
 ## Cài đặt
 
