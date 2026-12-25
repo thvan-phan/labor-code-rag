@@ -1,4 +1,4 @@
-"""Sinh JSON bằng Groq cho cả 30 câu dev, sau hybrid RRF và reranker."""
+"""Sinh JSON bằng Groq cho tập dev hoặc test, sau hybrid RRF và reranker."""
 
 from __future__ import annotations
 
@@ -13,14 +13,12 @@ from groq import Groq, RateLimitError
 from rank_bm25 import BM25Okapi
 from sentence_transformers import CrossEncoder, SentenceTransformer
 
-from bm25_eval import read_jsonl, tokenize
+from bm25_eval import EVAL_DIR, RESULTS, parse_split, read_jsonl, tokenize
 from hybrid_eval import CANDIDATES, RRF_K, rrf, top_ids
 from rerank_eval import EMBED_MODEL, RERANK_MODEL, RERANK_POOL
 
 ROOT = Path(__file__).resolve().parents[2]
 CHUNKS = ROOT / "data" / "processed" / "chunks.jsonl"
-DEV = ROOT / "data" / "eval" / "dev.jsonl"
-OUT = ROOT / "eval" / "results" / "generate_dev.json"
 # Giãn các lần gọi để nằm dưới giới hạn request và token mỗi phút.
 REQUEST_INTERVAL = 10.0
 MODEL = "openai/gpt-oss-120b"
@@ -39,8 +37,21 @@ SCHEMA = {
 SYSTEM = """Bạn trả lời câu hỏi về Bộ luật Lao động Việt Nam.
 Chỉ dùng nội dung các khoản được cung cấp.
 citations chỉ được chứa id của các khoản được cung cấp và thực sự là căn cứ cho câu trả lời.
+Ghi citation đúng id, ví dụ Đ35.K1, không thêm dấu ngoặc vuông.
 Nếu các khoản được cung cấp không đủ để trả lời, đặt abstain = true, citations = [] và answer nói rằng không đủ căn cứ.
 Trả lời ngắn gọn bằng tiếng Việt."""
+
+
+def normalize_citation_id(doc_id: str) -> str:
+    """Bỏ khoảng trắng và một cặp ngoặc vuông bao ngoài id."""
+    text = doc_id.strip()
+    if len(text) >= 2 and text[0] == "[" and text[-1] == "]":
+        text = text[1:-1].strip()
+    return text
+
+
+def format_context(retrieved: list[str], text_by_id: dict[str, str]) -> str:
+    return "\n\n".join(f"id: {doc_id}\n{text_by_id[doc_id]}" for doc_id in retrieved)
 
 
 def apply_citation_guard(output: dict, retrieved: list[str]) -> dict:
@@ -48,8 +59,14 @@ def apply_citation_guard(output: dict, retrieved: list[str]) -> dict:
     guarded = dict(output)
     if guarded["abstain"]:
         guarded["citations"] = []
-    else:
-        guarded["citations"] = [doc_id for doc_id in guarded["citations"] if doc_id in retrieved]
+        return guarded
+
+    kept = []
+    for raw_id in guarded["citations"]:
+        doc_id = normalize_citation_id(raw_id)
+        if doc_id in retrieved and doc_id not in kept:
+            kept.append(doc_id)
+    guarded["citations"] = kept
     return guarded
 
 
@@ -100,7 +117,7 @@ def retrieve_all(questions: list[dict], chunks: list[dict]) -> dict[str, list[st
 
 
 def generate(client: Groq, question: str, retrieved: list[str], text_by_id: dict[str, str]):
-    context = "\n\n".join(f"[{doc_id}]\n{text_by_id[doc_id]}" for doc_id in retrieved)
+    context = format_context(retrieved, text_by_id)
     user = f"Các khoản:\n{context}\n\nCâu hỏi: {question}"
     started = time.perf_counter()
     for attempt in range(2):
@@ -126,26 +143,47 @@ def generate(client: Groq, question: str, retrieved: list[str], text_by_id: dict
     return response, time.perf_counter() - started
 
 
-def save(rows: list[dict]) -> None:
-    result = {"split": "dev", "model": MODEL, "n_questions": len(rows), "details": rows}
-    OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+def save(rows: list[dict], split: str, out: Path) -> None:
+    result = {"split": split, "model": MODEL, "n_questions": len(rows), "details": rows}
+    out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def load_saved_test(out: Path) -> list[dict]:
+    """Đọc các câu test đã sinh, để lần chạy sau tiếp tục và không gọi lại Groq."""
+    if not out.exists():
+        return []
+    saved = json.loads(out.read_text(encoding="utf-8"))
+    if saved.get("split") != "test" or saved.get("model") != MODEL:
+        raise SystemExit(f"{out.relative_to(ROOT)} không phải kết quả test của model {MODEL}.")
+    return saved["details"]
 
 
 def main() -> None:
+    split = parse_split()
+    out = RESULTS / f"generate_{split}.json"
     api_key = (dotenv_values(ROOT / ".env").get("GROQ_API_KEY") or "").strip()
     if not api_key:
         raise SystemExit("Thiếu GROQ_API_KEY trong .env")
 
-    questions = read_jsonl(DEV)
+    questions = read_jsonl(EVAL_DIR / f"{split}.jsonl")
+    # Chỉ tập test tiếp tục từ kết quả đã lưu. Tập dev vẫn được sinh lại từ đầu.
+    rows = load_saved_test(out) if split == "test" else []
+    done = {row["id"] for row in rows}
+    pending = [question for question in questions if question["id"] not in done]
+    if done:
+        print(f"đã có {len(done)} câu test, còn {len(pending)} câu", flush=True)
+    if not pending:
+        print(f"questions={len(rows)} wrote {out.relative_to(ROOT)}")
+        return
+
     chunks = read_jsonl(CHUNKS)
     text_by_id = {row["id"]: row["text"] for row in chunks}
-    retrieved_by_id = retrieve_all(questions, chunks)
+    retrieved_by_id = retrieve_all(pending, chunks)
 
     client = Groq(api_key=api_key)
-    rows = []
-    OUT.parent.mkdir(parents=True, exist_ok=True)
+    out.parent.mkdir(parents=True, exist_ok=True)
     last_call = 0.0
-    for question in questions:
+    for question in pending:
         wait = REQUEST_INTERVAL - (time.perf_counter() - last_call)
         if wait > 0:
             time.sleep(wait)
@@ -167,21 +205,23 @@ def main() -> None:
             "retrieved": retrieved,
             # Ghi citation gốc nằm ngoài top-5 để còn thấy model đã vi phạm.
             "citations_outside_retrieved": [
-                doc_id for doc_id in raw_output["citations"] if doc_id not in retrieved
+                doc_id
+                for doc_id in raw_output["citations"]
+                if normalize_citation_id(doc_id) not in retrieved
             ],
             "generation_latency_seconds": round(latency, 3),
             "prompt_tokens": usage.prompt_tokens if usage else None,
             "completion_tokens": usage.completion_tokens if usage else None,
         }
         rows.append(row)
-        save(rows)
+        save(rows, split, out)
         print(
             f"{row['id']} answerable={row['answerable']} abstain={row['abstain']} "
             f"citations={row['citations']} | {row['answer']}",
             flush=True,
         )
 
-    print(f"questions={len(rows)} wrote {OUT.relative_to(ROOT)}")
+    print(f"questions={len(rows)} wrote {out.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

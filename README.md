@@ -44,7 +44,23 @@ Bản đã ghim là văn bản hợp nhất **18/VBHN-VPQH** ngày 12/02/2026 c�
 
 ## Trạng thái
 
-Repo có khung project và corpus đã ghim. Chưa cắt chunk, chưa có retrieval, eval hay API.
+Corpus đã được cắt thành chunk theo khoản. Retrieval, generation và `POST /ask` đã chạy. Bảng dưới đây đo trên 100 câu test đã khóa.
+
+## Kết quả trên tập test
+
+Tập test có 100 câu: 80 câu có đáp án và 20 câu không có đáp án. BM25 trên điều được chấm ở mức điều. Các dòng còn lại được chấm ở mức khoản. Số liệu lấy từ `eval/results/summary_test.json`.
+
+| Cấu hình | Recall@5 | nDCG@10 | Citation precision | Citation recall | Abstain accuracy | p95 đầu-cuối | Chi phí/câu |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| BM25 trên điều | 0.9875 | 0.9587 | | | | | |
+| BM25 trên khoản | 0.9875 | 0.9409 | | | | | |
+| Dense e5-small | 0.9875 | 0.9582 | | | | | |
+| Hybrid RRF | 0.9875 | 0.9670 | | | | | |
+| Hybrid + reranker | 1.0000 | 0.9891 | 0.8977 | 0.9875 | 1.0000 | 10.1587 giây | 0 USD |
+
+False refusal rate của hybrid + reranker là 0.0000. Citation recall còn 79/80 vì t016 trả lời đúng “30 ngày”, nhưng citation bị loại khi id được ghi kèm dấu ngoặc vuông.
+
+Câu dùng cho CV: trên 100 câu test, hybrid + reranker đạt Recall@5 1.0000 và citation precision 0.8977, p95 đầu-cuối 10.1587 giây, chi phí 0 USD mỗi câu. BM25 trên khoản đạt Recall@5 0.9875.
 
 ## Cài đặt
 
@@ -55,3 +71,30 @@ uv sync
 ```
 
 Lệnh này đọc `pyproject.toml` và `uv.lock`, rồi tạo `.venv` khớp với lock file.
+
+Sao chép `.env.example` thành `.env` và điền `GROQ_API_KEY`.
+
+## Chạy API
+
+```bash
+cd src/legalqa
+uv run uvicorn api:app --host 127.0.0.1 --port 8000
+```
+
+Gửi câu hỏi:
+
+```bash
+curl -sS -X POST http://127.0.0.1:8000/ask \
+  -H 'Content-Type: application/json' \
+  --data '{"question":"Làm việc cần trình độ từ cao đẳng trở lên thì thử việc tối đa bao lâu?"}'
+```
+
+API trả về `answer`, `citations`, `abstain` và `retrieved`. Trang tài liệu nằm ở `http://127.0.0.1:8000/docs`.
+
+## Chấm lại kết quả đã lưu
+
+```bash
+uv run python src/legalqa/summarize.py --split test
+```
+
+Lệnh này đọc các file kết quả test trong `eval/results/` và ghi lại `eval/results/summary_test.json`.

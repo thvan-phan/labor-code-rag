@@ -16,7 +16,7 @@ from rank_bm25 import BM25Okapi
 from sentence_transformers import CrossEncoder, SentenceTransformer
 
 from bm25_eval import read_jsonl, tokenize
-from generate_dev import MODEL, SCHEMA, SYSTEM, apply_citation_guard
+from generate_dev import MODEL, SCHEMA, SYSTEM, apply_citation_guard, format_context
 from hybrid_eval import CANDIDATES, RRF_K, rrf, top_ids
 from rerank_eval import EMBED_MODEL, RERANK_MODEL, RERANK_POOL, CHUNKS, ROOT
 
@@ -86,7 +86,7 @@ class Pipeline:
 
     def answer(self, question: str) -> AskResponse:
         retrieved = self.retrieve(question)
-        context = "\n\n".join(f"[{doc_id}]\n{self.text_by_id[doc_id]}" for doc_id in retrieved)
+        context = format_context(retrieved, self.text_by_id)
         response = self.client.chat.completions.create(
             model=MODEL,
             temperature=0,

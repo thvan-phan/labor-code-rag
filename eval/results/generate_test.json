@@ -1,0 +1,2336 @@
+{
+  "split": "test",
+  "model": "openai/gpt-oss-120b",
+  "n_questions": 100,
+  "details": [
+    {
+      "id": "t001",
+      "question": "Độ tuổi lao động tối thiểu của người lao động là bao nhiêu, nếu không thuộc trường hợp ngoại lệ?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ3.K1"
+      ],
+      "answer": "Độ tuổi lao động tối thiểu là 15 tuổi (trừ các trường hợp ngoại lệ được quy định).",
+      "citations": [
+        "Đ3.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ3.K1",
+        "Đ145.K3",
+        "Đ169.K2",
+        "Đ143.K2",
+        "Đ219.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 2.945,
+      "prompt_tokens": 2151,
+      "completion_tokens": 176
+    },
+    {
+      "id": "t002",
+      "question": "Người lao động có phải trả chi phí tuyển dụng không?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ11.K2"
+      ],
+      "answer": "Không, người lao động không phải trả chi phí cho việc tuyển dụng.",
+      "citations": [
+        "Đ11.K2"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ11.K2",
+        "Đ11.K1",
+        "Đ93.K1",
+        "Đ48.K3",
+        "Đ40.K3"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.777,
+      "prompt_tokens": 689,
+      "completion_tokens": 213
+    },
+    {
+      "id": "t003",
+      "question": "Người sử dụng lao động phải ký hợp đồng với người lao động vào lúc nào?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ13.K2"
+      ],
+      "answer": "Người sử dụng lao động phải ký hợp đồng lao động với người lao động trước khi nhận người lao động vào làm việc, tức là trước khi người lao động bắt đầu làm việc.",
+      "citations": [
+        "Đ13.K2"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ13.K2",
+        "Đ20.K2",
+        "Đ18.K2",
+        "Đ18.K4",
+        "Đ162.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.141,
+      "prompt_tokens": 988,
+      "completion_tokens": 226
+    },
+    {
+      "id": "t004",
+      "question": "Hợp đồng lao động bằng văn bản được làm thành mấy bản?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ14.K1"
+      ],
+      "answer": "Hợp đồng lao động bằng văn bản phải làm thành 02 bản.",
+      "citations": [
+        "Đ14.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ14.K1",
+        "Đ55.K1",
+        "Đ62.K1",
+        "Đ18.K2",
+        "Đ118.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.781,
+      "prompt_tokens": 817,
+      "completion_tokens": 212
+    },
+    {
+      "id": "t005",
+      "question": "Hợp đồng có thời hạn dưới một tháng có thể giao kết bằng lời nói không?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ14.K2"
+      ],
+      "answer": "Có, hợp đồng lao động có thời hạn dưới một tháng có thể được giao kết bằng lời nói, trừ các trường hợp được quy định tại khoản 2 Điều 18, điểm a khoản 1 Điều 145 và khoản 1 Điều 162 của Bộ luật này.",
+      "citations": [
+        "Đ14.K2"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ14.K2",
+        "Đ18.K2",
+        "Đ24.K3",
+        "Đ14.K1",
+        "Đ20.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.164,
+      "prompt_tokens": 837,
+      "completion_tokens": 282
+    },
+    {
+      "id": "t006",
+      "question": "Công ty có được giữ bản chính căn cước hoặc bằng cấp của người lao động không?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ17.K1"
+      ],
+      "answer": "Không, công ty không được giữ bản chính căn cước hoặc bằng cấp của người lao động.",
+      "citations": [
+        "Đ17.K1",
+        "Đ165.K3"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ17.K1",
+        "Đ55.K1",
+        "Đ14.K1",
+        "Đ165.K3",
+        "Đ154.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.118,
+      "prompt_tokens": 664,
+      "completion_tokens": 355
+    },
+    {
+      "id": "t007",
+      "question": "Người sử dụng lao động có được yêu cầu người lao động đặt cọc tiền để bảo đảm thực hiện hợp đồng không?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ17.K2"
+      ],
+      "answer": "Không, người sử dụng lao động không được yêu cầu người lao động đặt cọc tiền hoặc tài sản khác để bảo đảm thực hiện hợp đồng.",
+      "citations": [
+        "Đ17.K2"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ17.K2",
+        "Đ17.K3",
+        "Đ19.K1",
+        "Đ13.K2",
+        "Đ101.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.339,
+      "prompt_tokens": 671,
+      "completion_tokens": 310
+    },
+    {
+      "id": "t008",
+      "question": "Một người lao động có được ký hợp đồng với nhiều người sử dụng lao động không?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ19.K1"
+      ],
+      "answer": "Có, người lao động được phép ký nhiều hợp đồng lao động với nhiều người sử dụng lao động, nhưng phải đảm bảo thực hiện đầy đủ các nội dung đã giao kết và tuân thủ quy định về bảo hiểm xã hội, y tế, thất nghiệp.",
+      "citations": [
+        "Đ19.K1",
+        "Đ19.K2"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ19.K1",
+        "Đ19.K2",
+        "Đ52.K1",
+        "Đ13.K1",
+        "Đ149.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.953,
+      "prompt_tokens": 733,
+      "completion_tokens": 222
+    },
+    {
+      "id": "t009",
+      "question": "Hợp đồng xác định thời hạn đã hết hạn mà người lao động vẫn làm việc thì trong bao nhiêu ngày hai bên phải ký hợp đồng mới?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ20.K2"
+      ],
+      "answer": "Hai bên phải ký hợp đồng mới trong vòng 30 ngày kể từ ngày hợp đồng hết hạn.",
+      "citations": [
+        "Đ20.K2"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ20.K2",
+        "Đ83",
+        "Đ20.K1",
+        "Đ48.K1",
+        "Đ31"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.85,
+      "prompt_tokens": 1229,
+      "completion_tokens": 214
+    },
+    {
+      "id": "t010",
+      "question": "Phụ lục hợp đồng lao động có được sửa đổi thời hạn của hợp đồng không?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ22.K2"
+      ],
+      "answer": "Không, phụ lục hợp đồng lao động không được sửa đổi thời hạn của hợp đồng.",
+      "citations": [
+        "Đ22.K2"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ22.K2",
+        "Đ33.K2",
+        "Đ22.K1",
+        "Đ33.K1",
+        "Đ33.K3"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.764,
+      "prompt_tokens": 730,
+      "completion_tokens": 233
+    },
+    {
+      "id": "t011",
+      "question": "Hợp đồng lao động có hiệu lực từ khi nào nếu hai bên không thỏa thuận khác?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ23"
+      ],
+      "answer": "Hợp đồng lao động có hiệu lực kể từ ngày hai bên giao kết nếu không có thỏa thuận khác.",
+      "citations": [
+        "Đ23"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ23",
+        "Đ78.K1",
+        "Đ20.K1",
+        "Đ220.K2",
+        "Đ78.K3"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.09,
+      "prompt_tokens": 831,
+      "completion_tokens": 165
+    },
+    {
+      "id": "t012",
+      "question": "Trong thời gian thử việc, một bên hủy hợp đồng thì có phải báo trước và bồi thường không?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ27.K2"
+      ],
+      "answer": "Trong thời gian thử việc, mỗi bên có quyền hủy bỏ hợp đồng mà không cần báo trước và không phải bồi thường.",
+      "citations": [
+        "Đ27.K2"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ27.K2",
+        "Đ40.K2",
+        "Đ38",
+        "Đ162.K2",
+        "Đ41.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.718,
+      "prompt_tokens": 860,
+      "completion_tokens": 193
+    },
+    {
+      "id": "t013",
+      "question": "Người lao động không đồng ý làm tạm công việc khác quá 60 ngày làm việc cộng dồn trong một năm và phải ngừng việc thì được trả lương thế nào?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ29.K4"
+      ],
+      "answer": "Theo khoản 4 Điều 29, khi người lao động không đồng ý làm công việc khác quá 60 ngày trong một năm và phải ngừng việc, người sử dụng lao động phải trả lương ngừng việc theo quy định của Điều 99. Vì việc ngừng việc không phải do lỗi của người lao động mà do yêu cầu thay đổi công việc của người sử dụng lao động, nên áp dụng khoản 1 Điều 99, người lao động được trả đủ tiền lương theo hợp đồng lao động.",
+      "citations": [
+        "Đ29.K4",
+        "Đ99.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ29.K4",
+        "Đ99.K2",
+        "Đ207.K1",
+        "Đ99.K1",
+        "Đ99.K3"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.946,
+      "prompt_tokens": 886,
+      "completion_tokens": 584
+    },
+    {
+      "id": "t014",
+      "question": "Hết thời hạn tạm hoãn hợp đồng, người lao động phải có mặt tại nơi làm việc trong thời hạn bao nhiêu ngày?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ31"
+      ],
+      "answer": "Trong thời hạn 15 ngày kể từ ngày hết thời hạn tạm hoãn hợp đồng lao động, người lao động phải có mặt tại nơi làm việc.",
+      "citations": [
+        "Đ31"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ31",
+        "Đ36.K1",
+        "Đ128.K2",
+        "Đ20.K2",
+        "Đ36.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.956,
+      "prompt_tokens": 1524,
+      "completion_tokens": 176
+    },
+    {
+      "id": "t015",
+      "question": "Muốn sửa đổi nội dung hợp đồng lao động thì phải báo cho bên kia trước ít nhất bao nhiêu ngày làm việc?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ33.K1"
+      ],
+      "answer": "Phải báo cho bên kia trước ít nhất 03 ngày làm việc.",
+      "citations": [
+        "Đ33.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ33.K1",
+        "Đ162.K2",
+        "Đ35.K1",
+        "Đ36.K2",
+        "Đ29.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.493,
+      "prompt_tokens": 974,
+      "completion_tokens": 223
+    },
+    {
+      "id": "t016",
+      "question": "Hợp đồng xác định thời hạn từ 12 đến 36 tháng thì người lao động đơn phương chấm dứt phải báo trước ít nhất bao nhiêu ngày?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ35.K1"
+      ],
+      "answer": "30 ngày",
+      "citations": [],
+      "abstain": false,
+      "retrieved": [
+        "Đ36.K2",
+        "Đ35.K1",
+        "Đ36.K1",
+        "Đ162.K2",
+        "Đ41.K1"
+      ],
+      "citations_outside_retrieved": [
+        "[Đ35.K1]"
+      ],
+      "generation_latency_seconds": 0.941,
+      "prompt_tokens": 1540,
+      "completion_tokens": 168
+    },
+    {
+      "id": "t017",
+      "question": "Người sử dụng lao động đơn phương chấm dứt hợp đồng xác định thời hạn dưới 12 tháng thì phải báo trước ít nhất mấy ngày làm việc?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ36.K2"
+      ],
+      "answer": "Ít nhất 03 ngày làm việc.",
+      "citations": [
+        "Đ36.K2"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ36.K2",
+        "Đ35.K1",
+        "Đ36.K1",
+        "Đ162.K2",
+        "Đ41.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.999,
+      "prompt_tokens": 1539,
+      "completion_tokens": 231
+    },
+    {
+      "id": "t018",
+      "question": "Người sử dụng lao động có được đơn phương chấm dứt hợp đồng với lao động nữ đang mang thai không?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ37.K3"
+      ],
+      "answer": "Không, người sử dụng lao động không được đơn phương chấm dứt hợp đồng với lao động nữ mang thai, trừ một số trường hợp ngoại lệ được quy định riêng.",
+      "citations": [
+        "Đ137.K3",
+        "Đ37.K3"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ138.K1",
+        "Đ137.K3",
+        "Đ37.K3",
+        "Đ35.K2",
+        "Đ138.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.384,
+      "prompt_tokens": 1207,
+      "completion_tokens": 474
+    },
+    {
+      "id": "t019",
+      "question": "Việc hủy bỏ đơn phương chấm dứt hợp đồng trước khi hết thời hạn báo trước cần điều kiện gì?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ38"
+      ],
+      "answer": "Cần thông báo bằng văn bản và phải được bên kia đồng ý.",
+      "citations": [
+        "Đ38"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ38",
+        "Đ35.K1",
+        "Đ35.K2",
+        "Đ36.K2",
+        "Đ162.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.793,
+      "prompt_tokens": 1157,
+      "completion_tokens": 220
+    },
+    {
+      "id": "t020",
+      "question": "Người lao động đơn phương chấm dứt hợp đồng trái pháp luật phải bồi thường bao nhiêu tiền lương theo hợp đồng?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ40.K2"
+      ],
+      "answer": "Theo Điều 40 khoản 2, người lao động phải bồi thường nửa tháng tiền lương theo hợp đồng và một khoản tiền tương ứng với tiền lương trong những ngày không báo trước.",
+      "citations": [
+        "Đ40.K2"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ40.K2",
+        "Đ41.K3",
+        "Đ41.K1",
+        "Đ41.K2",
+        "Đ40.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.568,
+      "prompt_tokens": 941,
+      "completion_tokens": 240
+    },
+    {
+      "id": "t021",
+      "question": "Người sử dụng lao động đơn phương chấm dứt hợp đồng trái pháp luật phải trả thêm ít nhất bao nhiêu tháng lương?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ41.K1"
+      ],
+      "answer": "Ít nhất 02 tháng tiền lương theo hợp đồng lao động.",
+      "citations": [
+        "Đ41.K1",
+        "Đ41.K3"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ41.K1",
+        "Đ41.K3",
+        "Đ40.K2",
+        "Đ35.K1",
+        "Đ36.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.842,
+      "prompt_tokens": 1181,
+      "completion_tokens": 208
+    },
+    {
+      "id": "t022",
+      "question": "Tiền lương dùng để tính trợ cấp thôi việc lấy bình quân của bao nhiêu tháng?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ46.K3"
+      ],
+      "answer": "Tiền lương tính trợ cấp thôi việc lấy bình quân của 06 tháng liền kề.",
+      "citations": [
+        "Đ46.K3"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ46.K3",
+        "Đ47.K3",
+        "Đ46.K1",
+        "Đ47.K1",
+        "Đ46.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.187,
+      "prompt_tokens": 783,
+      "completion_tokens": 245
+    },
+    {
+      "id": "t023",
+      "question": "Trợ cấp mất việc làm cho mỗi năm làm việc là bao nhiêu, và mức tối thiểu là bao nhiêu?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ47.K1"
+      ],
+      "answer": "Theo Điều 47 khoản 1, trợ cấp mất việc làm trả 01 tháng tiền lương cho mỗi năm làm việc, nhưng tổng số tiền không được dưới mức tối thiểu bằng 02 tháng tiền lương.",
+      "citations": [
+        "Đ47.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ47.K1",
+        "Đ46.K1",
+        "Đ47.K2",
+        "Đ47.K3",
+        "Đ46.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.108,
+      "prompt_tokens": 834,
+      "completion_tokens": 257
+    },
+    {
+      "id": "t024",
+      "question": "Khi chấm dứt hợp đồng, hai bên phải thanh toán các khoản liên quan trong thời hạn bao nhiêu ngày làm việc?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ48.K1"
+      ],
+      "answer": "Trong thời hạn 14 ngày làm việc kể từ ngày chấm dứt hợp đồng lao động.",
+      "citations": [
+        "Đ48.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ48.K1",
+        "Đ36.K2",
+        "Đ35.K1",
+        "Đ41.K1",
+        "Đ20.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.099,
+      "prompt_tokens": 1441,
+      "completion_tokens": 241
+    },
+    {
+      "id": "t025",
+      "question": "Cơ quan nào có quyền tuyên bố hợp đồng lao động vô hiệu?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ50"
+      ],
+      "answer": "Tòa án nhân dân có quyền tuyên bố hợp đồng lao động vô hiệu.",
+      "citations": [
+        "Đ50"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ50",
+        "Đ87",
+        "Đ51.K1",
+        "Đ51.K2",
+        "Đ49.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.977,
+      "prompt_tokens": 717,
+      "completion_tokens": 200
+    },
+    {
+      "id": "t026",
+      "question": "Thời hạn cho thuê lại lao động đối với một người lao động tối đa là bao nhiêu tháng?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ53.K1"
+      ],
+      "answer": "Thời hạn cho thuê lại lao động tối đa là 12 tháng.",
+      "citations": [
+        "Đ53.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ53.K1",
+        "Đ155",
+        "Đ52.K1",
+        "Đ55.K2",
+        "Đ55.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.762,
+      "prompt_tokens": 741,
+      "completion_tokens": 213
+    },
+    {
+      "id": "t027",
+      "question": "Người sử dụng lao động tuyển người học nghề để làm việc cho mình có được thu học phí không?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ61.K3"
+      ],
+      "answer": "Không được thu học phí.",
+      "citations": [
+        "Đ61.K3"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ61.K3",
+        "Đ61.K1",
+        "Đ61.K5",
+        "Đ61.K2",
+        "Đ60.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.907,
+      "prompt_tokens": 722,
+      "completion_tokens": 149
+    },
+    {
+      "id": "t028",
+      "question": "Người học nghề, tập nghề phải đủ bao nhiêu tuổi?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ61.K4"
+      ],
+      "answer": "Người học nghề, người tập nghề phải ít nhất 14 tuổi; nếu là các nghề, công việc nặng nhọc, độc hại, nguy hiểm hoặc đặc biệt nặng nhọc, độc hại, nguy hiểm thì phải từ đủ 18 tuổi trở lên.",
+      "citations": [
+        "Đ61.K4"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ61.K4",
+        "Đ143.K3",
+        "Đ61.K2",
+        "Đ145.K3",
+        "Đ145.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.928,
+      "prompt_tokens": 774,
+      "completion_tokens": 262
+    },
+    {
+      "id": "t029",
+      "question": "Thời gian thương lượng tập thể tại doanh nghiệp không được quá bao nhiêu ngày nếu các bên không thỏa thuận khác?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ70.K2"
+      ],
+      "answer": "Thời gian thương lượng tập thể không được quá 90 ngày nếu các bên không có thỏa thuận khác.",
+      "citations": [
+        "Đ70.K2"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ70.K2",
+        "Đ70.K1",
+        "Đ83",
+        "Đ70.K3",
+        "Đ71.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.134,
+      "prompt_tokens": 1100,
+      "completion_tokens": 176
+    },
+    {
+      "id": "t030",
+      "question": "Người sử dụng lao động phải trả lương cho người lao động theo nguyên tắc nào?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ94.K1"
+      ],
+      "answer": "Người sử dụng lao động phải trả lương cho người lao động theo nguyên tắc trả lương: trả lương trực tiếp, đầy đủ và đúng hạn.",
+      "citations": [
+        "Đ94.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ94.K1",
+        "Đ94.K2",
+        "Đ95.K1",
+        "Đ90.K3",
+        "Đ95.K3"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.935,
+      "prompt_tokens": 677,
+      "completion_tokens": 215
+    },
+    {
+      "id": "t031",
+      "question": "Tiền lương của người lao động được trả bằng loại tiền nào?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ95.K2"
+      ],
+      "answer": "Tiền lương thường được trả bằng đồng Việt Nam; nếu người lao động là người nước ngoài tại Việt Nam thì có thể trả bằng ngoại tệ.",
+      "citations": [
+        "Đ95.K2"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ95.K2",
+        "Đ96.K2",
+        "Đ90.K1",
+        "Đ96.K1",
+        "Đ98.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.915,
+      "prompt_tokens": 724,
+      "completion_tokens": 265
+    },
+    {
+      "id": "t032",
+      "question": "Người hưởng lương theo giờ, ngày hoặc tuần thì trả gộp không được quá bao nhiêu ngày một lần?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ97.K1"
+      ],
+      "answer": "Không quá 15 ngày một lần.",
+      "citations": [
+        "Đ97.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ97.K1",
+        "Đ97.K4",
+        "Đ113.K4",
+        "Đ105.K2",
+        "Đ101.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.915,
+      "prompt_tokens": 862,
+      "completion_tokens": 145
+    },
+    {
+      "id": "t033",
+      "question": "Vì lý do bất khả kháng, việc trả lương chậm không được quá bao nhiêu ngày?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ97.K4"
+      ],
+      "answer": "Không được chậm quá 30 ngày.",
+      "citations": [
+        "Đ97.K4"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ97.K4",
+        "Đ97.K1",
+        "Đ48.K1",
+        "Đ190.K4",
+        "Đ99.K3"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.046,
+      "prompt_tokens": 1061,
+      "completion_tokens": 173
+    },
+    {
+      "id": "t034",
+      "question": "Làm thêm giờ vào ngày nghỉ hằng tuần được trả ít nhất bao nhiêu phần trăm?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ98.K1"
+      ],
+      "answer": "200%",
+      "citations": [
+        "Đ98.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ98.K1",
+        "Đ98.K3",
+        "Đ98.K2",
+        "Đ107.K2",
+        "Đ111.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.885,
+      "prompt_tokens": 895,
+      "completion_tokens": 157
+    },
+    {
+      "id": "t035",
+      "question": "Làm thêm giờ vào ban đêm được trả thêm bao nhiêu phần trăm ngoài lương làm thêm và lương ban đêm?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ98.K3"
+      ],
+      "answer": "20%",
+      "citations": [
+        "Đ98.K3"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ98.K3",
+        "Đ98.K2",
+        "Đ98.K1",
+        "Đ95.K3",
+        "Đ98.K4"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.007,
+      "prompt_tokens": 774,
+      "completion_tokens": 356
+    },
+    {
+      "id": "t036",
+      "question": "Ngừng việc do lỗi của người sử dụng lao động thì người lao động được trả lương thế nào?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ99.K1"
+      ],
+      "answer": "Nếu ngừng việc do lỗi của người sử dụng lao động, người lao động được trả đủ tiền lương theo hợp đồng lao động.",
+      "citations": [
+        "Đ99.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ99.K1",
+        "Đ99.K2",
+        "Đ99.K3",
+        "Đ29.K4",
+        "Đ207.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.945,
+      "prompt_tokens": 871,
+      "completion_tokens": 163
+    },
+    {
+      "id": "t037",
+      "question": "Người lao động tạm ứng tiền lương có bị tính lãi không?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ101.K1"
+      ],
+      "answer": "Không, người lao động không bị tính lãi khi tạm ứng tiền lương.",
+      "citations": [
+        "Đ101.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ101.K1",
+        "Đ101.K2",
+        "Đ101.K3",
+        "Đ97.K4",
+        "Đ128.K3"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.819,
+      "prompt_tokens": 732,
+      "completion_tokens": 227
+    },
+    {
+      "id": "t038",
+      "question": "Mức khấu trừ tiền lương hằng tháng không được quá bao nhiêu phần trăm?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ102.K3"
+      ],
+      "answer": "Mức khấu trừ tiền lương hằng tháng không được quá 30%.",
+      "citations": [
+        "Đ102.K3"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ102.K3",
+        "Đ129.K1",
+        "Đ102.K1",
+        "Đ102.K2",
+        "Đ90.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.137,
+      "prompt_tokens": 733,
+      "completion_tokens": 222
+    },
+    {
+      "id": "t039",
+      "question": "Giờ làm việc ban đêm được tính từ mấy giờ đến mấy giờ?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ106"
+      ],
+      "answer": "Giờ làm việc ban đêm được tính từ 22 giờ đến 06 giờ sáng ngày hôm sau.",
+      "citations": [
+        "Đ106"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ106",
+        "Đ109.K1",
+        "Đ146.K2",
+        "Đ146.K1",
+        "Đ105.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.567,
+      "prompt_tokens": 698,
+      "completion_tokens": 162
+    },
+    {
+      "id": "t040",
+      "question": "Số giờ làm thêm trong một năm thông thường không được quá bao nhiêu giờ?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ107.K2"
+      ],
+      "answer": "Theo khoản 2 Điều 107, số giờ làm thêm không được vượt quá 200 giờ trong một năm (trừ trường hợp quy định tại khoản 3).",
+      "citations": [
+        "Đ107.K2"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ107.K2",
+        "Đ107.K3",
+        "Đ146.K2",
+        "Đ146.K1",
+        "Đ105.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.979,
+      "prompt_tokens": 1039,
+      "completion_tokens": 276
+    },
+    {
+      "id": "t041",
+      "question": "Một số ngành, nghề được làm thêm tối đa bao nhiêu giờ trong một năm?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ107.K3"
+      ],
+      "answer": "Trong một số ngành, nghề, công việc hoặc trường hợp quy định, người lao động được làm thêm tối đa 300 giờ trong một năm.",
+      "citations": [
+        "Đ107.K3"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ107.K3",
+        "Đ146.K2",
+        "Đ107.K2",
+        "Đ146.K1",
+        "Đ116"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.264,
+      "prompt_tokens": 1178,
+      "completion_tokens": 169
+    },
+    {
+      "id": "t042",
+      "question": "Làm việc từ 6 giờ trở lên trong một ngày thì được nghỉ giữa giờ ít nhất bao nhiêu phút?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ109.K1"
+      ],
+      "answer": "Nếu làm việc từ 6 giờ trở lên trong một ngày, người lao động được nghỉ giữa giờ ít nhất 30 phút liên tục.",
+      "citations": [
+        "Đ109.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ109.K1",
+        "Đ137.K4",
+        "Đ111.K1",
+        "Đ110",
+        "Đ105.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.086,
+      "prompt_tokens": 675,
+      "completion_tokens": 203
+    },
+    {
+      "id": "t043",
+      "question": "Người làm việc theo ca được nghỉ ít nhất bao nhiêu giờ trước khi chuyển sang ca khác?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ110"
+      ],
+      "answer": "Người làm việc theo ca phải được nghỉ ít nhất 12 giờ trước khi chuyển sang ca khác.",
+      "citations": [
+        "Đ110"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ110",
+        "Đ109.K1",
+        "Đ111.K1",
+        "Đ29.K2",
+        "Đ29.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.063,
+      "prompt_tokens": 876,
+      "completion_tokens": 158
+    },
+    {
+      "id": "t044",
+      "question": "Mỗi tuần người lao động được nghỉ ít nhất bao nhiêu giờ liên tục?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ111.K1"
+      ],
+      "answer": "Mỗi tuần người lao động được nghỉ ít nhất 24 giờ liên tục.",
+      "citations": [
+        "Đ111.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ111.K1",
+        "Đ109.K1",
+        "Đ105.K2",
+        "Đ110",
+        "Đ98.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.789,
+      "prompt_tokens": 787,
+      "completion_tokens": 139
+    },
+    {
+      "id": "t045",
+      "question": "Ngày Quốc khánh được nghỉ hưởng nguyên lương bao nhiêu ngày?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ112.K1"
+      ],
+      "answer": "Ngày Quốc khánh được nghỉ hưởng nguyên lương 2 ngày.",
+      "citations": [
+        "Đ112.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ112.K1",
+        "Đ112.K2",
+        "Đ113.K1",
+        "Đ115.K1",
+        "Đ111.K3"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.13,
+      "prompt_tokens": 927,
+      "completion_tokens": 146
+    },
+    {
+      "id": "t046",
+      "question": "Người lao động nước ngoài tại Việt Nam được nghỉ thêm những ngày nào của nước họ?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ112.K2"
+      ],
+      "answer": "Người lao động nước ngoài được nghỉ thêm 01 ngày Tết cổ truyền dân tộc và 01 ngày Quốc khánh của nước họ.",
+      "citations": [
+        "Đ112.K2"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ112.K2",
+        "Đ114",
+        "Đ154.K5",
+        "Đ151.K2",
+        "Đ154.K4"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.897,
+      "prompt_tokens": 705,
+      "completion_tokens": 213
+    },
+    {
+      "id": "t047",
+      "question": "Làm việc chưa đủ 12 tháng thì số ngày nghỉ hằng năm được tính thế nào?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ113.K2"
+      ],
+      "answer": "Nếu người lao động chưa làm việc đủ 12 tháng, số ngày nghỉ hằng năm được tính theo tỷ lệ tương ứng với số tháng đã làm việc.",
+      "citations": [
+        "Đ113.K2"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ113.K2",
+        "Đ113.K1",
+        "Đ113.K3",
+        "Đ114",
+        "Đ137.K4"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.494,
+      "prompt_tokens": 733,
+      "completion_tokens": 178
+    },
+    {
+      "id": "t048",
+      "question": "Thôi việc mà chưa nghỉ hết ngày nghỉ hằng năm thì những ngày chưa nghỉ được xử lý thế nào?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ113.K3"
+      ],
+      "answer": "Khi người lao động thôi việc mà chưa nghỉ hết ngày nghỉ hằng năm, người sử dụng lao động phải thanh toán tiền lương cho những ngày chưa nghỉ.",
+      "citations": [
+        "Đ113.K3"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ113.K3",
+        "Đ113.K5",
+        "Đ113.K1",
+        "Đ113.K2",
+        "Đ101.K3"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.262,
+      "prompt_tokens": 694,
+      "completion_tokens": 248
+    },
+    {
+      "id": "t049",
+      "question": "Người lao động kết hôn được nghỉ việc riêng hưởng nguyên lương bao nhiêu ngày?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ115.K1"
+      ],
+      "answer": "3 ngày",
+      "citations": [
+        "Đ115.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ115.K1",
+        "Đ115.K2",
+        "Đ113.K1",
+        "Đ112.K1",
+        "Đ137.K4"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.389,
+      "prompt_tokens": 956,
+      "completion_tokens": 160
+    },
+    {
+      "id": "t050",
+      "question": "Ông bà nội hoặc anh chị em ruột chết thì người lao động được nghỉ không hưởng lương bao nhiêu ngày?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ115.K2"
+      ],
+      "answer": "Người lao động được nghỉ không hưởng lương 01 ngày khi ông bà nội hoặc anh chị em ruột chết.",
+      "citations": [
+        "Đ115.K2"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ115.K2",
+        "Đ115.K1",
+        "Đ113.K1",
+        "Đ111.K1",
+        "Đ112.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.028,
+      "prompt_tokens": 968,
+      "completion_tokens": 180
+    },
+    {
+      "id": "t051",
+      "question": "Sử dụng từ bao nhiêu người lao động trở lên thì nội quy lao động phải bằng văn bản?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ118.K1"
+      ],
+      "answer": "Từ 10 người lao động trở lên",
+      "citations": [
+        "Đ118.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ118.K1",
+        "Đ121",
+        "Đ119.K1",
+        "Đ18.K2",
+        "Đ120.K4"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.545,
+      "prompt_tokens": 759,
+      "completion_tokens": 148
+    },
+    {
+      "id": "t052",
+      "question": "Sau khi ban hành nội quy lao động, phải nộp hồ sơ đăng ký trong thời hạn bao nhiêu ngày?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ119.K2"
+      ],
+      "answer": "Sau khi ban hành nội quy lao động, người sử dụng lao động phải nộp hồ sơ đăng ký trong thời hạn 10 ngày.",
+      "citations": [
+        "Đ119.K2"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ119.K2",
+        "Đ119.K3",
+        "Đ121",
+        "Đ193.K3",
+        "Đ197.K3"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.195,
+      "prompt_tokens": 877,
+      "completion_tokens": 176
+    },
+    {
+      "id": "t053",
+      "question": "Nội quy lao động đã đăng ký có hiệu lực sau bao nhiêu ngày kể từ ngày cơ quan có thẩm quyền nhận đủ hồ sơ?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ121"
+      ],
+      "answer": "Nội quy lao động có hiệu lực sau 15 ngày kể từ ngày cơ quan có thẩm quyền nhận đủ hồ sơ đăng ký.",
+      "citations": [
+        "Đ121"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ121",
+        "Đ119.K3",
+        "Đ119.K2",
+        "Đ193.K3",
+        "Đ197.K3"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.038,
+      "prompt_tokens": 881,
+      "completion_tokens": 234
+    },
+    {
+      "id": "t054",
+      "question": "Thời hiệu xử lý kỷ luật lao động thông thường là bao nhiêu tháng kể từ ngày xảy ra vi phạm?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ123.K1"
+      ],
+      "answer": "Thời hiệu xử lý kỷ luật lao động thông thường là 06 tháng kể từ ngày xảy ra vi phạm.",
+      "citations": [
+        "Đ123.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ123.K1",
+        "Đ126.K1",
+        "Đ123.K2",
+        "Đ190.K2",
+        "Đ194.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.985,
+      "prompt_tokens": 772,
+      "completion_tokens": 190
+    },
+    {
+      "id": "t055",
+      "question": "Hình thức kỷ luật kéo dài thời hạn nâng lương không được quá bao nhiêu tháng?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ124.K2"
+      ],
+      "answer": "Hình thức kỷ luật kéo dài thời hạn nâng lương không được quá 06 tháng.",
+      "citations": [
+        "Đ124.K2"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ124.K2",
+        "Đ126.K1",
+        "Đ126.K2",
+        "Đ123.K2",
+        "Đ125.K3"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.011,
+      "prompt_tokens": 754,
+      "completion_tokens": 212
+    },
+    {
+      "id": "t056",
+      "question": "Người lao động bị khiển trách được xóa kỷ luật sau bao lâu nếu không tiếp tục vi phạm?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ126.K1"
+      ],
+      "answer": "Sau 3 tháng nếu không tiếp tục vi phạm, người lao động bị khiển trách sẽ được xóa kỷ luật.",
+      "citations": [
+        "Đ126.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ126.K1",
+        "Đ123.K1",
+        "Đ125.K3",
+        "Đ126.K2",
+        "Đ123.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.846,
+      "prompt_tokens": 816,
+      "completion_tokens": 227
+    },
+    {
+      "id": "t057",
+      "question": "Có được phạt tiền hoặc cắt lương thay cho việc xử lý kỷ luật lao động không?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ127.K2"
+      ],
+      "answer": "Không, việc phạt tiền hoặc cắt lương thay cho xử lý kỷ luật lao động là hành vi bị nghiêm cấm.",
+      "citations": [
+        "Đ127.K2"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ127.K2",
+        "Đ126.K1",
+        "Đ125.K3",
+        "Đ128.K3",
+        "Đ126.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.717,
+      "prompt_tokens": 731,
+      "completion_tokens": 207
+    },
+    {
+      "id": "t058",
+      "question": "Thời hạn tạm đình chỉ công việc thông thường không được quá bao nhiêu ngày?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ128.K2"
+      ],
+      "answer": "Thời hạn tạm đình chỉ công việc thông thường không được quá 15 ngày.",
+      "citations": [
+        "Đ128.K2"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ128.K2",
+        "Đ29.K4",
+        "Đ205.K1",
+        "Đ206.K1",
+        "Đ202.K3"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.118,
+      "prompt_tokens": 770,
+      "completion_tokens": 228
+    },
+    {
+      "id": "t059",
+      "question": "Người sử dụng lao động có được sa thải người lao động vì lý do mang thai hoặc nuôi con dưới 12 tháng tuổi không?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ137.K3"
+      ],
+      "answer": "Không, người sử dụng lao động không được sa thải người lao động vì lý do mang thai hoặc nuôi con dưới 12 tháng tuổi, trừ một số trường hợp ngoại lệ quy định tại Điều 137 khoản 3.",
+      "citations": [
+        "Đ137.K3",
+        "Đ37.K3",
+        "Đ122.K4"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ137.K3",
+        "Đ137.K1",
+        "Đ37.K3",
+        "Đ137.K2",
+        "Đ122.K4"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.234,
+      "prompt_tokens": 1022,
+      "completion_tokens": 428
+    },
+    {
+      "id": "t060",
+      "question": "Hết thời gian nghỉ thai sản, lao động nữ có thể nghỉ thêm không hưởng lương không?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ139.K3"
+      ],
+      "answer": "Có. Sau khi hết thời gian nghỉ thai sản theo quy định, lao động nữ có thể nghỉ thêm thời gian không hưởng lương nếu thỏa thuận với người sử dụng lao động.",
+      "citations": [
+        "Đ139.K3"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ139.K3",
+        "Đ139.K4",
+        "Đ139.K1",
+        "Đ137.K4",
+        "Đ140"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.689,
+      "prompt_tokens": 839,
+      "completion_tokens": 188
+    },
+    {
+      "id": "t061",
+      "question": "Lao động nam khi vợ sinh con có được nghỉ hưởng chế độ thai sản không?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ139.K5"
+      ],
+      "answer": "Có, lao động nam khi vợ sinh con được nghỉ việc hưởng chế độ thai sản theo quy định của pháp luật bảo hiểm xã hội.",
+      "citations": [
+        "Đ139.K5"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ139.K5",
+        "Đ139.K1",
+        "Đ137.K3",
+        "Đ139.K2",
+        "Đ137.K4"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.913,
+      "prompt_tokens": 837,
+      "completion_tokens": 247
+    },
+    {
+      "id": "t062",
+      "question": "Sau khi nghỉ thai sản trở lại làm việc, người lao động có được bảo đảm việc làm cũ không?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ140"
+      ],
+      "answer": "Có, sau khi nghỉ thai sản người lao động được bảo đảm việc làm cũ khi trở lại, không bị cắt giảm tiền lương và quyền lợi; nếu việc làm cũ không còn, người sử dụng phải bố trí việc làm khác với mức lương không thấp hơn trước khi nghỉ thai sản.",
+      "citations": [
+        "Đ140"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ140",
+        "Đ139.K4",
+        "Đ137.K3",
+        "Đ137.K2",
+        "Đ29.K3"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.094,
+      "prompt_tokens": 1076,
+      "completion_tokens": 252
+    },
+    {
+      "id": "t063",
+      "question": "Lao động chưa thành niên là người chưa đủ bao nhiêu tuổi?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ143.K1"
+      ],
+      "answer": "Lao động chưa thành niên là người lao động chưa đủ 18 tuổi.",
+      "citations": [
+        "Đ143.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ143.K1",
+        "Đ143.K3",
+        "Đ143.K2",
+        "Đ143.K4",
+        "Đ147.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.6,
+      "prompt_tokens": 749,
+      "completion_tokens": 139
+    },
+    {
+      "id": "t064",
+      "question": "Người từ đủ 13 tuổi đến chưa đủ 15 tuổi chỉ được làm loại công việc nào?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ143.K3"
+      ],
+      "answer": "Người từ đủ 13 tuổi đến chưa đủ 15 tuổi chỉ được làm các công việc nhẹ, theo danh mục do Bộ trưởng Bộ Lao động – Thương binh và Xã hội ban hành.",
+      "citations": [
+        "Đ143.K3",
+        "Đ145.K2"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ143.K3",
+        "Đ145.K2",
+        "Đ145.K3",
+        "Đ147.K1",
+        "Đ143.K4"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.194,
+      "prompt_tokens": 842,
+      "completion_tokens": 377
+    },
+    {
+      "id": "t065",
+      "question": "Người chưa đủ 15 tuổi được làm việc tối đa bao nhiêu giờ một ngày và một tuần?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ146.K1"
+      ],
+      "answer": "Người chưa đủ 15 tuổi được làm việc tối đa 4 giờ một ngày và 20 giờ một tuần.",
+      "citations": [
+        "Đ146.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ146.K1",
+        "Đ146.K2",
+        "Đ145.K1",
+        "Đ105.K2",
+        "Đ105.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.643,
+      "prompt_tokens": 844,
+      "completion_tokens": 193
+    },
+    {
+      "id": "t066",
+      "question": "Người từ đủ 15 tuổi đến chưa đủ 18 tuổi được làm việc tối đa bao nhiêu giờ một tuần?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ146.K2"
+      ],
+      "answer": "Người từ đủ 15 tuổi đến chưa đủ 18 tuổi được làm việc tối đa 40 giờ trong một tuần.",
+      "citations": [
+        "Đ146.K2"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ146.K2",
+        "Đ146.K1",
+        "Đ147.K1",
+        "Đ105.K2",
+        "Đ147.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.011,
+      "prompt_tokens": 1035,
+      "completion_tokens": 211
+    },
+    {
+      "id": "t067",
+      "question": "Người lao động nước ngoài làm việc tại Việt Nam phải đủ bao nhiêu tuổi?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ151.K1"
+      ],
+      "answer": "Người lao động nước ngoài làm việc tại Việt Nam phải đủ 18 tuổi trở lên.",
+      "citations": [
+        "Đ151.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ151.K1",
+        "Đ145.K2",
+        "Đ145.K1",
+        "Đ151.K2",
+        "Đ143.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.605,
+      "prompt_tokens": 914,
+      "completion_tokens": 140
+    },
+    {
+      "id": "t068",
+      "question": "Giấy phép lao động có thời hạn tối đa bao nhiêu năm?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ155"
+      ],
+      "answer": "Giấy phép lao động có thời hạn tối đa là 02 năm.",
+      "citations": [
+        "Đ155"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ155",
+        "Đ154.K5",
+        "Đ151.K2",
+        "Đ154.K4",
+        "Đ156.K5"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.912,
+      "prompt_tokens": 663,
+      "completion_tokens": 214
+    },
+    {
+      "id": "t069",
+      "question": "Hợp đồng với người giúp việc gia đình có phải bằng văn bản không?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ162.K1"
+      ],
+      "answer": "Có, hợp đồng lao động với người giúp việc gia đình phải được giao kết bằng văn bản.",
+      "citations": [
+        "Đ162.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ162.K1",
+        "Đ162.K3",
+        "Đ162.K2",
+        "Đ14.K1",
+        "Đ18.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.978,
+      "prompt_tokens": 784,
+      "completion_tokens": 194
+    },
+    {
+      "id": "t070",
+      "question": "Theo lộ trình, tuổi nghỉ hưu trong điều kiện lao động bình thường của lao động nam đến năm 2028 là bao nhiêu?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ169.K2"
+      ],
+      "answer": "Theo lộ trình, tuổi nghỉ hưu của lao động nam trong điều kiện lao động bình thường sẽ đạt 62 tuổi vào năm 2028.",
+      "citations": [
+        "Đ169.K2"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ169.K2",
+        "Đ219.K1",
+        "Đ169.K3",
+        "Đ169.K4",
+        "Đ169.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.751,
+      "prompt_tokens": 2142,
+      "completion_tokens": 149
+    },
+    {
+      "id": "t071",
+      "question": "Nếu quy định giờ làm theo tuần thì thời giờ làm việc bình thường không quá bao nhiêu giờ trong một ngày?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ105.K2"
+      ],
+      "answer": "10 giờ trong một ngày",
+      "citations": [
+        "Đ105.K2"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ105.K2",
+        "Đ105.K1",
+        "Đ107.K2",
+        "Đ146.K2",
+        "Đ146.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.994,
+      "prompt_tokens": 830,
+      "completion_tokens": 217
+    },
+    {
+      "id": "t072",
+      "question": "Tạm chuyển người lao động sang công việc khác thì phải báo trước ít nhất bao nhiêu ngày làm việc?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ29.K2"
+      ],
+      "answer": "Ít nhất 03 ngày làm việc",
+      "citations": [
+        "Đ29.K2"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ29.K2",
+        "Đ29.K1",
+        "Đ29.K4",
+        "Đ29.K3",
+        "Đ35.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.652,
+      "prompt_tokens": 1048,
+      "completion_tokens": 165
+    },
+    {
+      "id": "t073",
+      "question": "Người sử dụng lao động phải thông báo chấm dứt hợp đồng cho người lao động bằng hình thức nào?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ45.K1"
+      ],
+      "answer": "Người sử dụng lao động phải thông báo chấm dứt hợp đồng cho người lao động bằng văn bản.",
+      "citations": [
+        "Đ45.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ45.K1",
+        "Đ36.K2",
+        "Đ35.K1",
+        "Đ36.K3",
+        "Đ45.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.719,
+      "prompt_tokens": 1050,
+      "completion_tokens": 174
+    },
+    {
+      "id": "t074",
+      "question": "Trả lương qua tài khoản ngân hàng thì ai phải trả phí mở tài khoản và chuyển lương?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ96.K2"
+      ],
+      "answer": "Theo khoản 2 Điều 96, khi trả lương qua tài khoản ngân hàng, người sử dụng lao động phải chịu mọi phí mở tài khoản và chuyển tiền lương cho người lao động.",
+      "citations": [
+        "Đ96.K2"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ96.K2",
+        "Đ97.K4",
+        "Đ94.K1",
+        "Đ96.K1",
+        "Đ95.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.02,
+      "prompt_tokens": 751,
+      "completion_tokens": 286
+    },
+    {
+      "id": "t075",
+      "question": "Người lao động bị tạm đình chỉ công việc nhưng không bị kỷ luật thì tiền lương thời gian đó được trả thế nào?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ128.K4"
+      ],
+      "answer": "Người lao động không bị kỷ luật, trong thời gian tạm đình chỉ, người sử dụng lao động phải trả đủ tiền lương; trước khi đình chỉ, người lao động được tạm ứng 50% tiền lương và sau khi kết thúc thời gian đình chỉ, người sử dụng phải trả toàn bộ tiền lương cho thời gian đó.",
+      "citations": [
+        "Đ128.K4",
+        "Đ128.K2"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ128.K4",
+        "Đ128.K2",
+        "Đ128.K3",
+        "Đ207.K1",
+        "Đ99.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.039,
+      "prompt_tokens": 727,
+      "completion_tokens": 399
+    },
+    {
+      "id": "t076",
+      "question": "Đơn phương chấm dứt hợp đồng với người giúp việc gia đình phải báo trước ít nhất bao nhiêu ngày?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ162.K2"
+      ],
+      "answer": "Ít nhất 15 ngày",
+      "citations": [
+        "Đ162.K2"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ162.K2",
+        "Đ35.K1",
+        "Đ36.K2",
+        "Đ41.K1",
+        "Đ33.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.944,
+      "prompt_tokens": 1118,
+      "completion_tokens": 190
+    },
+    {
+      "id": "t077",
+      "question": "Người lao động cao tuổi có thể ký nhiều lần hợp đồng xác định thời hạn không?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ149.K1"
+      ],
+      "answer": "Có, theo Điều 149 khoản 1, hai bên có thể thỏa thuận giao kết nhiều lần hợp đồng lao động xác định thời hạn cho người lao động cao tuổi.",
+      "citations": [
+        "Đ149.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ149.K1",
+        "Đ20.K2",
+        "Đ151.K2",
+        "Đ19.K1",
+        "Đ19.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.9,
+      "prompt_tokens": 895,
+      "completion_tokens": 330
+    },
+    {
+      "id": "t078",
+      "question": "Trong thời gian nghỉ hưởng chế độ bảo hiểm xã hội, người sử dụng lao động có phải trả lương không?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ168.K2"
+      ],
+      "answer": "Không, trong thời gian nghỉ hưởng chế độ bảo hiểm xã hội người sử dụng lao động không phải trả lương cho người lao động, trừ khi có thỏa thuận khác.",
+      "citations": [
+        "Đ168.K2"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ168.K2",
+        "Đ168.K3",
+        "Đ115.K1",
+        "Đ41.K1",
+        "Đ113.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.989,
+      "prompt_tokens": 1079,
+      "completion_tokens": 216
+    },
+    {
+      "id": "t079",
+      "question": "Hành vi trộm cắp hoặc đánh bạc tại nơi làm việc có thể bị xử lý kỷ luật sa thải không?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ125.K1"
+      ],
+      "answer": "Có, hành vi trộm cắp hoặc đánh bạc tại nơi làm việc có thể bị xử lý kỷ luật sa thải.",
+      "citations": [
+        "Đ125.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ125.K1",
+        "Đ127.K3",
+        "Đ125.K2",
+        "Đ127.K2",
+        "Đ127.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.812,
+      "prompt_tokens": 743,
+      "completion_tokens": 193
+    },
+    {
+      "id": "t080",
+      "question": "Người lao động chưa thành niên làm việc đủ 12 tháng được nghỉ hằng năm bao nhiêu ngày?",
+      "answerable": true,
+      "gold_ids": [
+        "Đ113.K1"
+      ],
+      "answer": "Người lao động chưa thành niên làm việc đủ 12 tháng được nghỉ hằng năm 14 ngày.",
+      "citations": [
+        "Đ113.K1"
+      ],
+      "abstain": false,
+      "retrieved": [
+        "Đ113.K1",
+        "Đ113.K2",
+        "Đ137.K4",
+        "Đ114",
+        "Đ111.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.691,
+      "prompt_tokens": 753,
+      "completion_tokens": 202
+    },
+    {
+      "id": "t081",
+      "question": "Thuế giá trị gia tăng đối với dịch vụ ăn uống là bao nhiêu phần trăm?",
+      "answerable": false,
+      "gold_ids": [],
+      "answer": "Không đủ căn cứ để trả lời câu hỏi về thuế giá trị gia tăng đối với dịch vụ ăn uống.",
+      "citations": [],
+      "abstain": true,
+      "retrieved": [
+        "Đ135.K4",
+        "Đ219.K1",
+        "Đ219.K2",
+        "Đ154.K4",
+        "Đ107.K3"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.883,
+      "prompt_tokens": 2814,
+      "completion_tokens": 213
+    },
+    {
+      "id": "t082",
+      "question": "Người sử dụng lao động đóng bảo hiểm y tế cho người lao động theo tỷ lệ bao nhiêu phần trăm?",
+      "answerable": false,
+      "gold_ids": [],
+      "answer": "Không đủ căn cứ để xác định tỷ lệ phần trăm đóng bảo hiểm y tế cho người lao động.",
+      "citations": [],
+      "abstain": true,
+      "retrieved": [
+        "Đ168.K3",
+        "Đ41.K1",
+        "Đ168.K1",
+        "Đ163.K2",
+        "Đ168.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.946,
+      "prompt_tokens": 985,
+      "completion_tokens": 177
+    },
+    {
+      "id": "t083",
+      "question": "Mức trợ cấp thất nghiệp hằng tháng bằng bao nhiêu phần trăm lương bình quân?",
+      "answerable": false,
+      "gold_ids": [],
+      "answer": "Không đủ căn cứ để xác định mức trợ cấp thất nghiệp hằng tháng bằng bao nhiêu phần trăm lương bình quân.",
+      "citations": [],
+      "abstain": true,
+      "retrieved": [
+        "Đ102.K3",
+        "Đ47.K3",
+        "Đ47.K1",
+        "Đ46.K3",
+        "Đ46.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.673,
+      "prompt_tokens": 770,
+      "completion_tokens": 190
+    },
+    {
+      "id": "t084",
+      "question": "Phí cấp hộ chiếu phổ thông là bao nhiêu tiền?",
+      "answerable": false,
+      "gold_ids": [],
+      "answer": "Không đủ căn cứ để trả lời câu hỏi về phí cấp hộ chiếu phổ thông.",
+      "citations": [],
+      "abstain": true,
+      "retrieved": [
+        "Đ135.K6",
+        "Đ157",
+        "Đ163.K6",
+        "Đ219.K1",
+        "Đ219.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.94,
+      "prompt_tokens": 2634,
+      "completion_tokens": 154
+    },
+    {
+      "id": "t085",
+      "question": "Lãi suất vay mua nhà của ngân hàng hiện nay là bao nhiêu?",
+      "answerable": false,
+      "gold_ids": [],
+      "answer": "Không đủ căn cứ để trả lời câu hỏi về lãi suất vay mua nhà hiện nay.",
+      "citations": [],
+      "abstain": true,
+      "retrieved": [
+        "Đ219.K1",
+        "Đ97.K4",
+        "Đ219.K2",
+        "Đ48.K1",
+        "Đ96.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.116,
+      "prompt_tokens": 2880,
+      "completion_tokens": 150
+    },
+    {
+      "id": "t086",
+      "question": "Mức phạt vượt đèn đỏ đối với xe máy là bao nhiêu?",
+      "answerable": false,
+      "gold_ids": [],
+      "answer": "Không đủ căn cứ để trả lời câu hỏi.",
+      "citations": [],
+      "abstain": true,
+      "retrieved": [
+        "Đ127.K2",
+        "Đ219.K1",
+        "Đ219.K2",
+        "Đ116",
+        "Đ147.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.107,
+      "prompt_tokens": 2973,
+      "completion_tokens": 188
+    },
+    {
+      "id": "t087",
+      "question": "Công ty phải bố trí chỗ gửi xe miễn phí cho nhân viên không?",
+      "answerable": false,
+      "gold_ids": [],
+      "answer": "Không đủ căn cứ để khẳng định công ty phải bố trí chỗ gửi xe miễn phí cho nhân viên.",
+      "citations": [],
+      "abstain": true,
+      "retrieved": [
+        "Đ163.K4",
+        "Đ178.K7",
+        "Đ21.K1",
+        "Đ136.K4",
+        "Đ70.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.861,
+      "prompt_tokens": 941,
+      "completion_tokens": 196
+    },
+    {
+      "id": "t088",
+      "question": "Nhân viên được công ty hỗ trợ tiền ăn trưa tối thiểu bao nhiêu mỗi ngày?",
+      "answerable": false,
+      "gold_ids": [],
+      "answer": "Không đủ căn cứ để trả lời câu hỏi về mức hỗ trợ tiền ăn trưa tối thiểu mỗi ngày.",
+      "citations": [],
+      "abstain": true,
+      "retrieved": [
+        "Đ101.K3",
+        "Đ48.K1",
+        "Đ111.K1",
+        "Đ107.K3",
+        "Đ91.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.989,
+      "prompt_tokens": 953,
+      "completion_tokens": 189
+    },
+    {
+      "id": "t089",
+      "question": "Giảm trừ gia cảnh khi tính thuế thu nhập cá nhân là bao nhiêu một tháng?",
+      "answerable": false,
+      "gold_ids": [],
+      "answer": "Không đủ căn cứ để trả lời câu hỏi về mức giảm trừ gia cảnh khi tính thuế thu nhập cá nhân.",
+      "citations": [],
+      "abstain": true,
+      "retrieved": [
+        "Đ102.K3",
+        "Đ219.K1",
+        "Đ135.K4",
+        "Đ139.K1",
+        "Đ163.K6"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.045,
+      "prompt_tokens": 2035,
+      "completion_tokens": 231
+    },
+    {
+      "id": "t090",
+      "question": "Thời gian giải quyết hồ sơ hưởng lương hưu là bao nhiêu ngày?",
+      "answerable": false,
+      "gold_ids": [],
+      "answer": "Không đủ căn cứ để trả lời câu hỏi về thời gian giải quyết hồ sơ hưởng lương hưu.",
+      "citations": [],
+      "abstain": true,
+      "retrieved": [
+        "Đ219.K1",
+        "Đ193.K3",
+        "Đ97.K1",
+        "Đ189.K2",
+        "Đ190.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.104,
+      "prompt_tokens": 2130,
+      "completion_tokens": 176
+    },
+    {
+      "id": "t091",
+      "question": "Giá thuê căn hộ một phòng ngủ tại Hà Nội là bao nhiêu?",
+      "answerable": false,
+      "gold_ids": [],
+      "answer": "Không đủ căn cứ pháp lý để trả lời câu hỏi về giá thuê căn hộ một phòng ngủ tại Hà Nội.",
+      "citations": [],
+      "abstain": true,
+      "retrieved": [
+        "Đ219.K1",
+        "Đ53.K1",
+        "Đ52.K2",
+        "Đ52.K1",
+        "Đ58.K4"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 0.631,
+      "prompt_tokens": 2014,
+      "completion_tokens": 132
+    },
+    {
+      "id": "t092",
+      "question": "Học phí đại học công lập ngành công nghệ thông tin là bao nhiêu?",
+      "answerable": false,
+      "gold_ids": [],
+      "answer": "Không đủ căn cứ để trả lời câu hỏi về mức học phí đại học công lập ngành công nghệ thông tin.",
+      "citations": [],
+      "abstain": true,
+      "retrieved": [
+        "Đ62.K3",
+        "Đ61.K3",
+        "Đ59.K2",
+        "Đ219.K1",
+        "Đ85.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 4.92,
+      "prompt_tokens": 2274,
+      "completion_tokens": 150
+    },
+    {
+      "id": "t093",
+      "question": "Doanh nghiệp phải nộp thuế thu nhập doanh nghiệp với thuế suất bao nhiêu?",
+      "answerable": false,
+      "gold_ids": [],
+      "answer": "Không đủ căn cứ để trả lời câu hỏi.",
+      "citations": [],
+      "abstain": true,
+      "retrieved": [
+        "Đ102.K3",
+        "Đ174.K1",
+        "Đ173.K1",
+        "Đ172.K4",
+        "Đ172.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.901,
+      "prompt_tokens": 1172,
+      "completion_tokens": 165
+    },
+    {
+      "id": "t094",
+      "question": "Nhân viên làm việc tại nhà có được công ty trả tiền điện không?",
+      "answerable": false,
+      "gold_ids": [],
+      "answer": "Không đủ căn cứ để trả lời câu hỏi này.",
+      "citations": [],
+      "abstain": true,
+      "retrieved": [
+        "Đ99.K3",
+        "Đ107.K3",
+        "Đ135.K2",
+        "Đ95.K3",
+        "Đ167"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 1.109,
+      "prompt_tokens": 986,
+      "completion_tokens": 283
+    },
+    {
+      "id": "t095",
+      "question": "Mức lương tối thiểu vùng IV hiện tại là bao nhiêu đồng?",
+      "answerable": false,
+      "gold_ids": [],
+      "answer": "Không đủ căn cứ để trả lời câu hỏi.",
+      "citations": [],
+      "abstain": true,
+      "retrieved": [
+        "Đ91.K4",
+        "Đ91.K2",
+        "Đ219.K1",
+        "Đ91.K1",
+        "Đ29.K3"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 4.252,
+      "prompt_tokens": 2022,
+      "completion_tokens": 168
+    },
+    {
+      "id": "t096",
+      "question": "Phí công chứng hợp đồng mua bán nhà là bao nhiêu?",
+      "answerable": false,
+      "gold_ids": [],
+      "answer": "Không đủ căn cứ để trả lời câu hỏi về phí công chứng hợp đồng mua bán nhà.",
+      "citations": [],
+      "abstain": true,
+      "retrieved": [
+        "Đ20.K1",
+        "Đ219.K2",
+        "Đ21.K1",
+        "Đ14.K2",
+        "Đ162.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 7.271,
+      "prompt_tokens": 1599,
+      "completion_tokens": 134
+    },
+    {
+      "id": "t097",
+      "question": "Người lao động được cấp sổ bảo hiểm xã hội trong bao nhiêu ngày sau khi đăng ký?",
+      "answerable": false,
+      "gold_ids": [],
+      "answer": "Không đủ căn cứ để trả lời câu hỏi.",
+      "citations": [],
+      "abstain": true,
+      "retrieved": [
+        "Đ12.K2",
+        "Đ119.K2",
+        "Đ121",
+        "Đ119.K3",
+        "Đ219.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 12.22,
+      "prompt_tokens": 2061,
+      "completion_tokens": 221
+    },
+    {
+      "id": "t098",
+      "question": "Công ty có bắt buộc tổ chức tiệc cuối năm cho nhân viên không?",
+      "answerable": false,
+      "gold_ids": [],
+      "answer": "Không đủ căn cứ pháp lý để khẳng định công ty phải bắt buộc tổ chức tiệc cuối năm cho nhân viên.",
+      "citations": [],
+      "abstain": true,
+      "retrieved": [
+        "Đ174.K1",
+        "Đ113.K4",
+        "Đ30.K1",
+        "Đ173.K1",
+        "Đ112.K1"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 10.012,
+      "prompt_tokens": 1392,
+      "completion_tokens": 211
+    },
+    {
+      "id": "t099",
+      "question": "Thuế nhập khẩu máy tính xách tay là bao nhiêu phần trăm?",
+      "answerable": false,
+      "gold_ids": [],
+      "answer": "Không đủ căn cứ để trả lời câu hỏi về thuế nhập khẩu máy tính xách tay.",
+      "citations": [],
+      "abstain": true,
+      "retrieved": [
+        "Đ135.K4",
+        "Đ2.K3",
+        "Đ219.K1",
+        "Đ219.K2",
+        "Đ107.K3"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 20.26,
+      "prompt_tokens": 2789,
+      "completion_tokens": 155
+    },
+    {
+      "id": "t100",
+      "question": "Mức lương hưu hằng tháng của người đóng bảo hiểm xã hội 20 năm là bao nhiêu đồng?",
+      "answerable": false,
+      "gold_ids": [],
+      "answer": "Không đủ căn cứ để xác định mức lương hưu hằng tháng.",
+      "citations": [],
+      "abstain": true,
+      "retrieved": [
+        "Đ219.K1",
+        "Đ102.K3",
+        "Đ169.K1",
+        "Đ168.K3",
+        "Đ169.K2"
+      ],
+      "citations_outside_retrieved": [],
+      "generation_latency_seconds": 14.825,
+      "prompt_tokens": 2156,
+      "completion_tokens": 185
+    }
+  ]
+}

@@ -1,7 +1,8 @@
-"""Tổng hợp metric trên tập dev từ các file kết quả đã lưu."""
+"""Tổng hợp metric trên tập dev hoặc test từ các file kết quả đã lưu."""
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
 from pathlib import Path
@@ -10,28 +11,31 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "eval" / "results"
-OUT = RESULTS / "summary_dev.json"
 
-RETRIEVAL_FILES = {
-    "bm25_article": "bm25_article_dev.json",
-    "bm25_clause": "bm25_clause_dev.json",
-    "dense_e5_small": "dense_e5_small_dev.json",
-    "hybrid_rrf": "hybrid_rrf_dev.json",
-    "hybrid_rerank": "hybrid_rerank_dev.json",
-}
-GENERATION_FILE = "generate_dev.json"
-LATENCY_FILE = "latency_retrieval_dev.json"
+RETRIEVAL_NAMES = [
+    "bm25_article",
+    "bm25_clause",
+    "dense_e5_small",
+    "hybrid_rrf",
+    "hybrid_rerank",
+]
 
 # Gói Groq miễn phí: đơn giá bằng 0. Retrieval chạy trên máy, tính là 0 đồng.
 PRICE_PER_MILLION_INPUT_USD = 0.0
 PRICE_PER_MILLION_OUTPUT_USD = 0.0
 
 
-def load(name: str) -> dict:
+def parse_split() -> str:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--split", choices=["dev", "test"], default="dev")
+    return parser.parse_args().split
+
+
+def load(name: str, split: str) -> dict:
     path = RESULTS / name
     data = json.loads(path.read_text(encoding="utf-8"))
-    if data.get("split") != "dev":
-        raise SystemExit(f"{name} không phải kết quả của tập dev.")
+    if data.get("split") != split:
+        raise SystemExit(f"{name} không phải kết quả của tập {split}.")
     return data
 
 
@@ -151,27 +155,31 @@ def cost_metrics(generation: dict) -> dict:
 
 
 def main() -> None:
-    retrieval = {name: retrieval_metrics(load(file)) for name, file in RETRIEVAL_FILES.items()}
-    generation = load(GENERATION_FILE)
-    latency = load(LATENCY_FILE)
+    split = parse_split()
+    out = RESULTS / f"summary_{split}.json"
+    retrieval = {
+        name: retrieval_metrics(load(f"{name}_{split}.json", split)) for name in RETRIEVAL_NAMES
+    }
+    generation = load(f"generate_{split}.json", split)
+    latency = load(f"latency_retrieval_{split}.json", split)
 
     summary = {
-        "split": "dev",
+        "split": split,
         "retrieval": retrieval,
         "generation": generation_metrics(generation),
         "latency": latency_metrics(latency, generation),
         "cost": cost_metrics(generation),
     }
-    OUT.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    out.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    print("Retrieval trên dev")
+    print(f"Retrieval trên {split}")
     for name, metric in retrieval.items():
         print(
             f"  {name:15s} level={metric['level']:7s} "
             f"Recall@5={metric['recall@5']:.4f} nDCG@10={metric['ndcg@10']:.4f}"
         )
     gen = summary["generation"]
-    print("Generation trên dev")
+    print(f"Generation trên {split}")
     print(f"  citation precision={gen['citation_precision']:.4f} {gen['citation_precision_counts']}")
     print(f"  citation recall={gen['citation_recall']:.4f} {gen['citation_recall_counts']}")
     print(f"  abstain accuracy={gen['abstain_accuracy']:.4f} {gen['abstain_counts']}")
@@ -185,7 +193,7 @@ def main() -> None:
         f"Cost/query={cost['estimated_cost_per_query_usd']:.4f} USD, "
         f"avg tokens in={cost['avg_prompt_tokens']} out={cost['avg_completion_tokens']}"
     )
-    print(f"wrote {OUT.relative_to(ROOT)}")
+    print(f"wrote {out.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
